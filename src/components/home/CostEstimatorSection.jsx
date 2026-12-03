@@ -71,7 +71,7 @@ export default function CostEstimatorSection() {
         </div>
 
         {/* Estimator Card Container */}
-        <div className="max-w-5xl mx-auto rounded-3xl bg-[#0e111a] border border-white/[0.08] p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div className="max-w-5xl mx-auto rounded-xl bg-[#0e111a] border border-white/[0.08] p-6 sm:p-12 shadow-2xl relative overflow-hidden">
           {submitted ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -90,7 +90,7 @@ export default function CostEstimatorSection() {
               <div className="pt-4">
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono transition-colors"
+                  className="px-6 py-2.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-mono transition-colors"
                 >
                   Configure another estimate
                 </button>
@@ -109,7 +109,7 @@ export default function CostEstimatorSection() {
                       type="button"
                       key={type.id}
                       onClick={() => setSelectedType(type.id)}
-                      className={`p-4 rounded-2xl text-left border transition-all duration-200 ${
+                      className={`p-4 rounded-[10px] text-left border transition-all duration-200 ${
                         selectedType === type.id
                           ? 'bg-primary-600/20 border-primary-500 text-white shadow-lg shadow-primary-600/10'
                           : 'bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-white hover:border-white/20'
@@ -135,7 +135,7 @@ export default function CostEstimatorSection() {
                       type="button"
                       key={stage}
                       onClick={() => setSelectedStage(stage)}
-                      className={`px-4 py-3 rounded-xl text-xs font-medium text-center border transition-all ${
+                      className={`px-4 py-3 rounded-lg text-xs font-medium text-center border transition-all ${
                         selectedStage === stage
                           ? 'bg-white text-zinc-950 font-bold border-white'
                           : 'bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-white'
@@ -160,7 +160,7 @@ export default function CostEstimatorSection() {
                         type="button"
                         key={feature.id}
                         onClick={() => toggleFeature(feature.id)}
-                        className={`p-3.5 rounded-xl text-left border flex items-center gap-3 transition-all ${
+                        className={`p-3.5 rounded-lg text-left border flex items-center gap-3 transition-all ${
                           isChecked
                             ? 'bg-primary-950/40 border-primary-500 text-white'
                             : 'bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-white'
@@ -194,7 +194,7 @@ export default function CostEstimatorSection() {
                     placeholder="Your Name *"
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
+                    className="px-4 py-3 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
                   />
                   <input
                     type="email"
@@ -202,14 +202,14 @@ export default function CostEstimatorSection() {
                     placeholder="Work Email Address *"
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
+                    className="px-4 py-3 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
                   />
                   <input
                     type="tel"
                     placeholder="Phone / WhatsApp (Optional)"
                     value={formState.phone}
                     onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
+                    className="px-4 py-3 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
                   />
                 </div>
 
@@ -218,7 +218,7 @@ export default function CostEstimatorSection() {
                   placeholder="Additional project nuances or target launch date..."
                   value={formState.note}
                   onChange={(e) => setFormState({ ...formState, note: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-lg bg-white/[0.03] border border-white/[0.1] text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 transition-colors"
                 />
               </div>
 
@@ -231,7 +231,7 @@ export default function CostEstimatorSection() {
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-primary-600 hover:bg-primary-500 text-white font-bold text-sm sm:text-base transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-600/30 active:translate-y-0 active:scale-95 group/btn cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-md bg-primary-600 hover:bg-primary-500 text-white font-bold text-sm sm:text-base transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-600/30 active:translate-y-0 active:scale-95 group/btn cursor-pointer"
                 >
                   <RollingText text="Generate Custom Proposal" />
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />

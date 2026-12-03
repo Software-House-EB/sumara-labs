@@ -28,7 +28,7 @@ export default function TrustSection() {
         </div>
 
         {/* Featured Big Quote Block (Exact Shakuro Style) */}
-        <div className="max-w-4xl mx-auto p-8 sm:p-12 md:p-16 rounded-[24px] sm:rounded-[32px] bg-[#f9fafb] border border-zinc-200/80 text-center space-y-6 sm:space-y-8">
+        <div className="max-w-4xl mx-auto p-8 sm:p-12 md:p-16 rounded-[12px] sm:rounded-[16px] bg-[#f9fafb] border border-zinc-200/80 text-center space-y-6 sm:space-y-8">
           <p className="text-xl sm:text-2xl md:text-3xl font-normal text-[#0f0f11] leading-relaxed">
             “Their organization and skill level are excellent. Sumara Labs hires very skilled engineers and designers who understand commercial product goals from day one and deliver with extreme precision.”
           </p>

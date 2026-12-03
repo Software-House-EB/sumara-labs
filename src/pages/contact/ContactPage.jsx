@@ -1,22 +1,18 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  ArrowUpRight,
-  CheckCircle2,
-  Instagram,
-  Linkedin,
-  Github,
-  MessageCircle,
-  X
-} from 'lucide-react';
-import RollingText from '../../components/ui/RollingText';
+import { Mail, Phone, MapPin, ArrowUpRight, CheckCircle2, Instagram, Linkedin, MessageCircle, X, ArrowRight, Music2, AtSign } from 'lucide-react';
+import { socials } from '../../data/company';
+import ArrowLink from '../../components/ui/ArrowLink';
+import { useLanguage } from '../../context/LanguageContext';
+
+// lucide has no TikTok or Threads logo, so the closest icons stand in
+const socialIcons = { linkedin: Linkedin, instagram: Instagram, tiktok: Music2, threads: AtSign };
 
 export default function ContactPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const prefilled = searchParams.get('package') || '';
+  const { t, lang } = useLanguage();
+  const cp = t.contactPage;
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -25,7 +21,7 @@ export default function ContactPage() {
     email: '',
     company: '',
     message: prefilled
-      ? `Hello Sumara Labs, I would like to inquire about the ${prefilled} package.`
+      ? `${cp.prefillMsgPrefix} ${prefilled}.`
       : ''
   });
   const [submitted, setSubmitted] = useState(false);
@@ -84,21 +80,21 @@ export default function ContactPage() {
 
         {/* Hero Content - Compact & Punchy */}
         <div className="section-container relative z-10 text-center max-w-[760px] mx-auto space-y-3">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-white/90 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full border border-white/20">
-            [ Start a Conversation ]
+          <span className="inline-block text-[11px] font-mono uppercase tracking-widest text-white/90 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-md border border-white/20">
+            {cp.badge}
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.1]">
-            Get In Touch
+            {cp.heading}
           </h1>
           <p className="text-sm sm:text-base text-white/85 max-w-[560px] mx-auto leading-relaxed">
-            Have an ambitious idea, need an MVP launched rapidly, or looking for a dedicated engineering squad? Leave your details below and our lead architect will reach out within 24 hours.
+            {cp.subtitle}
           </p>
         </div>
       </div>
 
       {/* Main Content: Floating Split Dual-Card Container (Overlapping Blue Banner) */}
       <div className="section-container relative z-20 -mt-12 sm:-mt-16 md:-mt-20 pb-20 sm:pb-28">
-        <div className="max-w-[1140px] mx-auto rounded-[28px] sm:rounded-[36px] bg-white border border-zinc-200/90 shadow-[0_20px_60px_-15px_rgba(22,73,255,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="max-w-[1140px] mx-auto rounded-[14px] sm:rounded-[16px] bg-white border border-zinc-200/90 shadow-[0_20px_60px_-15px_rgba(22,73,255,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Column: Send a Message Form (White Card) */}
           <div className="lg:col-span-7 p-7 sm:p-10 md:p-12 bg-white flex flex-col justify-between">
             {submitted ? (
@@ -108,11 +104,11 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-2">
                   <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0f0f11]">
-                    Thank you, {formData.firstName || 'there'}!
+                    {cp.thankYouPrefix} {formData.firstName || cp.thankYouFallback}!
                   </h3>
                   <p className="text-sm text-[#55555c] leading-relaxed">
-                    We have received your message. Our lead technology architect will review your project scope and get back to{' '}
-                    <strong className="text-zinc-900">{formData.email}</strong> within 24 hours.
+                    {cp.thankYouDescBefore}{' '}
+                    <strong className="text-zinc-900">{formData.email}</strong> {cp.thankYouDescAfter}
                   </p>
                 </div>
                 <button
@@ -128,9 +124,10 @@ export default function ContactPage() {
                       message: ''
                     });
                   }}
-                  className="rounded-full bg-[#0f0f11] text-white px-7 py-3 text-sm font-medium hover:bg-black transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-black/20 active:translate-y-0 active:scale-95 group/btn"
+                  className="ui-btn ui-btn--neutral"
                 >
-                  <RollingText text="Send another message" />
+                  <span>{cp.sendAnother}</span>
+                  <ArrowRight strokeWidth={2} aria-hidden="true" />
                 </button>
               </div>
             ) : (
@@ -139,10 +136,10 @@ export default function ContactPage() {
                 <div className="flex items-center justify-between border-b border-zinc-100 pb-5">
                   <div>
                     <h2 className="text-2xl sm:text-3xl font-semibold text-[#0f0f11] tracking-tight">
-                      Send a Message
+                      {cp.formTitle}
                     </h2>
                     <p className="text-xs sm:text-sm text-[#55555c] mt-0.5">
-                      Bilateral NDA protected. Zero spam guarantee.
+                      {cp.formSubtitle}
                     </p>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-blue-50/80 border border-blue-100 flex items-center justify-center text-[#1649FF] shrink-0">
@@ -152,15 +149,15 @@ export default function ContactPage() {
 
                 {/* Prefilled Banner if came from Services */}
                 {prefilled && (
-                  <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-blue-50/80 border border-blue-100 text-xs text-[#1649FF]">
+                  <div className="flex items-center justify-between px-3.5 py-2 rounded-lg bg-blue-50/80 border border-blue-100 text-xs text-[#1649FF]">
                     <span className="font-medium">
-                      Selected Package: <strong>{prefilled}</strong>
+                      {cp.selectedPackageLabel} <strong>{prefilled}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={clearPrefill}
                       className="text-blue-500 hover:text-blue-800 p-0.5 rounded transition-colors"
-                      title="Clear selection"
+                      title={cp.clearSelectionTitle}
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -173,12 +170,12 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                     <div className="space-y-1">
                       <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-                        First Name *
+                        {cp.firstName}
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="John"
+                        placeholder={cp.firstNamePlaceholder}
                         value={formData.firstName}
                         onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                         className="w-full bg-transparent border-b border-zinc-200 py-2.5 text-sm sm:text-base text-[#0f0f11] placeholder:text-zinc-300 focus:outline-none focus:border-[#1649FF] transition-colors"
@@ -186,12 +183,12 @@ export default function ContactPage() {
                     </div>
                     <div className="space-y-1">
                       <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-                        Last Name *
+                        {cp.lastName}
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="Doe"
+                        placeholder={cp.lastNamePlaceholder}
                         value={formData.lastName}
                         onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                         className="w-full bg-transparent border-b border-zinc-200 py-2.5 text-sm sm:text-base text-[#0f0f11] placeholder:text-zinc-300 focus:outline-none focus:border-[#1649FF] transition-colors"
@@ -203,7 +200,7 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                     <div className="space-y-1">
                       <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-                        Phone
+                        {cp.phone}
                       </label>
                       <input
                         type="tel"
@@ -215,12 +212,12 @@ export default function ContactPage() {
                     </div>
                     <div className="space-y-1">
                       <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-                        Email *
+                        {cp.email}
                       </label>
                       <input
                         type="email"
                         required
-                        placeholder="john@example.com"
+                        placeholder={cp.emailPlaceholder}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full bg-transparent border-b border-zinc-200 py-2.5 text-sm sm:text-base text-[#0f0f11] placeholder:text-zinc-300 focus:outline-none focus:border-[#1649FF] transition-colors"
@@ -231,11 +228,11 @@ export default function ContactPage() {
                   {/* Row 3: Group or Company */}
                   <div className="space-y-1">
                     <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-                      Group or Company
+                      {cp.company}
                     </label>
                     <input
                       type="text"
-                      placeholder="Acme Corp / Startup Studio"
+                      placeholder={cp.companyPlaceholder}
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       className="w-full bg-transparent border-b border-zinc-200 py-2.5 text-sm sm:text-base text-[#0f0f11] placeholder:text-zinc-300 focus:outline-none focus:border-[#1649FF] transition-colors"
@@ -245,12 +242,12 @@ export default function ContactPage() {
                   {/* Row 4: How can we help? */}
                   <div className="space-y-1">
                     <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">
-                      How can we help? *
+                      {cp.howCanWeHelp}
                     </label>
                     <textarea
                       required
                       rows={4}
-                      placeholder="Tell us what you want to build, current challenges, or desired launch schedule..."
+                      placeholder={cp.messagePlaceholder}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full bg-transparent border-b border-zinc-200 py-2.5 text-sm sm:text-base text-[#0f0f11] placeholder:text-zinc-300 focus:outline-none focus:border-[#1649FF] transition-colors resize-none"
@@ -260,13 +257,7 @@ export default function ContactPage() {
 
                 {/* Submit Button */}
                 <div className="pt-4">
-                  <button
-                    type="submit"
-                    className="rounded-full bg-[#1649FF] hover:bg-[#0d3bf0] text-white px-9 py-3.5 text-sm sm:text-base font-semibold transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/35 active:translate-y-0 active:scale-95 inline-flex items-center gap-2 group/btn cursor-pointer"
-                  >
-                    <RollingText text="Submit" />
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </button>
+                  <ArrowLink type="submit" size="lg">{cp.submit}</ArrowLink>
                 </div>
               </form>
             )}
@@ -278,10 +269,10 @@ export default function ContactPage() {
               {/* Card Header */}
               <div>
                 <h3 className="text-2xl sm:text-3xl font-semibold text-[#0f0f11] tracking-tight">
-                  Contact Info
+                  {cp.contactInfoTitle}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#55555c] mt-1">
-                  Direct channels to our engineering leadership.
+                  {cp.contactInfoSubtitle}
                 </p>
               </div>
 
@@ -294,7 +285,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-wider text-[#8e8e93] block mb-0.5">
-                      Phone Number
+                      {cp.phoneNumberLabel}
                     </span>
                     <a
                       href="tel:+420603410127"
@@ -308,7 +299,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="text-xs text-[#55555c] hover:text-[#1649FF] transition-colors block mt-0.5"
                     >
-                      Available on WhatsApp & Signal
+                      {cp.whatsappSignal}
                     </a>
                   </div>
                 </div>
@@ -320,7 +311,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-wider text-[#8e8e93] block mb-0.5">
-                      Direct Email
+                      {cp.directEmailLabel}
                     </span>
                     <a
                       href="mailto:sumaralabs@gmail.com"
@@ -329,7 +320,7 @@ export default function ContactPage() {
                       sumaralabs@gmail.com
                     </a>
                     <span className="text-xs text-[#55555c] block mt-0.5">
-                      Fast response under 24 hours
+                      {cp.fastResponse}
                     </span>
                   </div>
                 </div>
@@ -341,13 +332,13 @@ export default function ContactPage() {
                   </div>
                   <div className="space-y-1">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-[#8e8e93] block mb-0.5">
-                      Office Hubs
+                      {cp.officeHubsLabel}
                     </span>
                     <p className="text-sm text-[#0f0f11] leading-relaxed">
-                      <strong className="font-semibold text-zinc-900">Prague:</strong> Mezibranská 1668/5, New Town, 111 00 Prague 1
+                      <strong className="font-semibold text-zinc-900">{lang === 'en' ? 'Prague' : 'Praha'}:</strong> Mezibranská 1668/5, New Town, 111 00 Prague 1
                     </p>
                     <p className="text-xs text-[#55555c] leading-relaxed">
-                      <strong className="font-medium text-zinc-800">Jakarta:</strong> Southeast Asia Software House & Operations
+                      <strong className="font-medium text-zinc-800">Jakarta:</strong> {cp.jakartaHubLabel}
                     </p>
                   </div>
                 </div>
@@ -357,36 +348,24 @@ export default function ContactPage() {
             {/* Social Channels (Circular Badges Matching Reference) */}
             <div className="pt-8 sm:pt-10 border-t border-zinc-200/70 mt-8">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#8e8e93] block mb-3">
-                Connect With Us
+                {cp.connectWithUs}
               </span>
               <div className="flex items-center gap-3">
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="w-10 h-10 rounded-full border border-zinc-200 bg-white shadow-sm flex items-center justify-center text-zinc-600 hover:text-[#1649FF] hover:border-[#1649FF] hover:bg-blue-50/50 hover:shadow transition-all"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="w-10 h-10 rounded-full border border-zinc-200 bg-white shadow-sm flex items-center justify-center text-zinc-600 hover:text-[#1649FF] hover:border-[#1649FF] hover:bg-blue-50/50 hover:shadow transition-all"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="w-10 h-10 rounded-full border border-zinc-200 bg-white shadow-sm flex items-center justify-center text-zinc-600 hover:text-[#1649FF] hover:border-[#1649FF] hover:bg-blue-50/50 hover:shadow transition-all"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
+                {socials.map(({ id, label, href }) => {
+                  const Icon = socialIcons[id];
+                  return (
+                    <a
+                      key={id}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="w-10 h-10 rounded-full border border-zinc-200 bg-white shadow-sm flex items-center justify-center text-zinc-600 hover:text-[#1649FF] hover:border-[#1649FF] hover:bg-blue-50/50 hover:shadow transition-all"
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  );
+                })}
                 <a
                   href="https://wa.me/420603410127"
                   target="_blank"

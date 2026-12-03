@@ -22,7 +22,7 @@ export default function PackagesSection() {
           {packagesData.map((pkg) => (
             <div
               key={pkg.id}
-              className={`rounded-[24px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 bg-white border ${
+              className={`rounded-[12px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 bg-white border ${
                 pkg.isPopular
                   ? 'border-zinc-950 shadow-xl relative lg:-translate-y-2'
                   : 'border-zinc-200/80 hover:border-zinc-400 shadow-sm'
@@ -31,7 +31,7 @@ export default function PackagesSection() {
               <div>
                 {/* Badge & Turnaround */}
                 <div className="flex items-center justify-between mb-6">
-                  <span className={`text-xs font-mono uppercase tracking-wider font-semibold px-3 py-1 rounded-full ${
+                  <span className={`text-xs font-mono uppercase tracking-wider font-semibold px-3 py-1 rounded-md ${
                     pkg.isPopular ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-600'
                   }`}>
                     {pkg.badge}
@@ -86,10 +86,10 @@ export default function PackagesSection() {
               <div>
                 <Link
                   to={`/contact?package=${encodeURIComponent(pkg.title)}`}
-                  className={`w-full py-3.5 rounded-[48px] text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
+                  className={`w-full py-3.5 rounded-[20px] text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${
                     pkg.isPopular
-                      ? 'bg-[#0f0f11] text-white hover:bg-black shadow-lg shadow-black/10'
-                      : 'border border-zinc-300 text-zinc-950 hover:border-black hover:bg-zinc-50'
+                      ? 'btn-cta-soft'
+                      : 'glass-light glass-light-hover !border-zinc-900/10 text-zinc-950'
                   }`}
                 >
                   <span>Select {pkg.title}</span>

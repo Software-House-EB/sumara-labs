@@ -34,7 +34,7 @@ export default function CommitmentSection() {
                 <button
                   key={ind}
                   onClick={() => setActiveIndustry(ind)}
-                  className={`rounded-[48px] px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-300 ${
+                  className={`rounded-[20px] px-5 py-2.5 text-xs sm:text-sm font-medium transition-all duration-300 ${
                     activeIndustry === ind
                       ? 'bg-[#0f0f11] text-white border border-[#0f0f11]'
                       : 'bg-transparent text-[#0f0f11] border border-zinc-300 hover:border-black'

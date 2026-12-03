@@ -92,7 +92,7 @@ export default function TestimonialsSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
-                className="relative rounded-3xl p-8 sm:p-12 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl"
+                className="relative rounded-xl p-8 sm:p-12 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl"
               >
                 <Quote className="absolute top-8 right-8 w-16 h-16 text-white/[0.04] pointer-events-none" />
 

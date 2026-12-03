@@ -54,7 +54,7 @@ export default function SelectedWork({ onSelectProject }) {
             <button
               key={cat.value}
               onClick={() => setActiveCategory(cat.value)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
+              className={`px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-200 ${
                 activeCategory === cat.value
                   ? 'bg-white text-zinc-950 font-bold shadow-lg shadow-white/10'
                   : 'bg-white/[0.04] text-zinc-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]'
@@ -75,7 +75,7 @@ export default function SelectedWork({ onSelectProject }) {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onClick={() => onSelectProject(project)}
-              className="group relative rounded-3xl bg-[#0e111a] border border-white/[0.08] hover:border-primary-500/40 overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:shadow-2xl hover:shadow-primary-500/10 hover:-translate-y-1"
+              className="group relative rounded-xl bg-[#0e111a] border border-white/[0.08] hover:border-primary-500/40 overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:shadow-2xl hover:shadow-primary-500/10 hover:-translate-y-1"
             >
               {/* Image Preview Container */}
               <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-zinc-900">
@@ -88,7 +88,7 @@ export default function SelectedWork({ onSelectProject }) {
 
                 {/* Top Badges */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white border border-white/10">
+                  <span className="px-3 py-1 rounded-md text-[11px] font-mono font-semibold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white border border-white/10">
                     {project.category}
                   </span>
 
@@ -99,7 +99,7 @@ export default function SelectedWork({ onSelectProject }) {
 
                 {/* Main Impact Metric Highlight Overlay */}
                 {project.impact && project.impact[0] && (
-                  <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-xl bg-black/70 backdrop-blur-md border border-white/10 flex items-center gap-2">
+                  <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 flex items-center gap-2">
                     <span className="text-base font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 font-display">
                       {project.impact[0].metric}
                     </span>

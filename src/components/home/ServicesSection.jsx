@@ -92,7 +92,7 @@ export default function ServicesSection() {
 
           <Link
             to="/service"
-            className="group/btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white font-medium text-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-white/5 active:translate-y-0 active:scale-95"
+            className="group/btn inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white font-medium text-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-white/5 active:translate-y-0 active:scale-95"
           >
             <RollingText text="View Pricing Packages" />
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -108,7 +108,7 @@ export default function ServicesSection() {
             return (
               <div
                 key={idx}
-                className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
+                className={`rounded-xl border transition-all duration-300 overflow-hidden ${
                   isExpanded
                     ? 'bg-[#0e111a] border-white/20 shadow-2xl'
                     : 'bg-white/[0.02] border-white/[0.06] hover:border-white/15'
@@ -123,7 +123,7 @@ export default function ServicesSection() {
                     <span className="text-sm sm:text-base font-mono font-bold text-zinc-500">
                       {item.number}
                     </span>
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-primary-400 shrink-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[10px] bg-white/[0.05] border border-white/10 flex items-center justify-center text-primary-400 shrink-0">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
@@ -180,7 +180,7 @@ export default function ServicesSection() {
                             {item.tech.map((t, tIdx) => (
                               <span
                                 key={tIdx}
-                                className="px-3 py-1.5 rounded-lg text-xs font-mono bg-white/[0.04] text-zinc-200 border border-white/[0.08]"
+                                className="px-3 py-1.5 rounded-md text-xs font-mono bg-white/[0.04] text-zinc-200 border border-white/[0.08]"
                               >
                                 {t}
                               </span>

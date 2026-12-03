@@ -1,25 +1,64 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import logoDark from '../../assets/images/main-logo.png';
 import logoWhite from '../../assets/images/white-logo.png';
-import RollingText from '../ui/RollingText';
+import ArrowLink from '../ui/ArrowLink';
+import { serviceLines, serviceLinePath } from '../../data/serviceLines';
+import { useLanguage } from '../../context/LanguageContext';
+import italicize from '../ui/italicize';
 
-const navItems = [
-  { label: 'Works', path: '/portfolio', count: '06' },
-  { label: 'Services', path: '/service', count: '04' },
-  { label: 'Process', path: '/#process', count: '06' },
-  { label: 'About', path: '/aboutus', count: '14+' },
-  { label: 'Contact', path: '/contact', count: '24h' },
-];
+function FlagID({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <defs>
+        <clipPath id="flag-id-clip">
+          <circle cx="12" cy="12" r="11" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#flag-id-clip)">
+        <rect x="0" y="0" width="24" height="12" fill="#CE1126" />
+        <rect x="0" y="12" width="24" height="12" fill="#FFFFFF" />
+      </g>
+      <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1" />
+    </svg>
+  );
+}
 
-export default function Navbar() {
+function FlagEN({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <defs>
+        <clipPath id="flag-en-clip">
+          <circle cx="12" cy="12" r="11" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#flag-en-clip)">
+        <rect width="24" height="24" fill="#012169" />
+        <path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" strokeWidth="4" />
+        <path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" strokeWidth="2" />
+        <path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" strokeWidth="6" />
+        <path d="M12,0 V24 M0,12 H24" stroke="#C8102E" strokeWidth="3.5" />
+      </g>
+      <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export default function Navbar({ onVisibleChange }) {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
   const location = useLocation();
+  const { lang, setLang, t } = useLanguage();
+
+  // Let the layout know whether the navbar is currently on screen
+  const navVisible = isVisible || menuOpen;
+  useEffect(() => {
+    if (onVisibleChange) onVisibleChange(navVisible);
+  }, [navVisible, onVisibleChange]);
 
   const isContactPage = location.pathname === '/contact';
   const isDarkHeader = isContactPage && !isScrolled;
@@ -75,7 +114,7 @@ export default function Navbar() {
           !isVisible && !menuOpen ? '-translate-y-full pointer-events-none' : 'translate-y-0 pointer-events-auto'
         } ${
           isScrolled
-            ? 'py-3.5 bg-white/95 backdrop-blur-md shadow-sm'
+            ? 'py-3.5 bg-white/55 backdrop-blur-xl backdrop-saturate-150 border-b border-white/60 shadow-[0_4px_30px_-10px_rgba(76,29,149,0.15)]'
             : 'py-5 sm:py-7 bg-transparent'
         }`}
       >
@@ -90,53 +129,52 @@ export default function Navbar() {
           </Link>
 
           {/* Right Action Cluster */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* "Get in touch" Pill Button */}
-            <Link
-              to="/contact"
-              className={`group/btn hidden sm:inline-flex items-center justify-center h-9 sm:h-10 rounded-[48px] px-4 sm:px-5 text-xs sm:text-[13px] font-medium transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg active:translate-y-0 active:scale-95 ${
-                isDarkHeader
-                  ? 'bg-white text-[#0f0f11] hover:bg-zinc-100 hover:shadow-white/20'
-                  : 'bg-[#0f0f11] text-white hover:bg-black hover:shadow-black/15'
-              }`}
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
+            {/* Language Toggle Switch (Left of Get in touch, with Flag Icons) */}
+            <div
+              role="group"
+              aria-label={lang === 'en' ? 'Language' : 'Bahasa'}
+              className={`lang-switch ${isDarkHeader ? 'lang-switch--dark' : ''}`}
             >
-              <RollingText text="Get in touch" />
-            </Link>
+              <button
+                type="button"
+                onClick={() => setLang('id')}
+                aria-pressed={lang === 'id'}
+                aria-label="Bahasa Indonesia"
+                className={`lang-switch__opt ${lang === 'id' ? 'is-active' : ''}`}
+              >
+                <FlagID className="w-3.5 h-3.5 rounded-full shrink-0" />
+                <span>ID</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                aria-label="English"
+                className={`lang-switch__opt ${lang === 'en' ? 'is-active' : ''}`}
+              >
+                <FlagEN className="w-3.5 h-3.5 rounded-full shrink-0" />
+                <span>EN</span>
+              </button>
+            </div>
 
-            {/* Shakuro Signature 2-Bar Animated Menu Toggle Button (Alt-Button Hover Interaction) */}
+            {/* "Get in touch" button */}
+            <ArrowLink to="/contact" size="sm" onDark={isDarkHeader} className="hidden sm:inline-flex">
+              {t.nav.getInTouch}
+            </ArrowLink>
+
+            {/* Menu toggle: neutral button, two lines morph into an X */}
             <button
+              type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle navigation menu"
-              className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg group backdrop-blur-sm active:translate-y-0 active:scale-95 overflow-hidden ${
-                isDarkHeader
-                  ? 'border-white/30 hover:border-white bg-white/10 text-white hover:shadow-white/20'
-                  : 'border-zinc-200 hover:border-black bg-white/90 text-[#0f0f11] hover:shadow-black/15'
-              }`}
+              aria-label={menuOpen ? (lang === 'en' ? 'Close menu' : 'Tutup menu') : (lang === 'en' ? 'Open menu' : 'Buka menu')}
+              aria-expanded={menuOpen}
+              className={`ui-btn ui-btn--neutral ui-btn--sm menu-toggle ${isDarkHeader ? 'ui-btn--dark' : ''}`}
             >
-              {/* Dynamic Expanding Fill Layer (Alt-Button Style - Origin from Bottom Center) */}
-              <span
-                className={`absolute inset-0 rounded-full bg-black origin-bottom transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${
-                  menuOpen ? 'scale-100' : 'scale-0 group-hover:scale-100'
-                }`}
-              />
-
-              {/* Icon Container with Spring Physics */}
-              <div className="relative z-10 w-4 h-[7.5px] flex items-center justify-center pointer-events-none transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[0.82]">
-                <span
-                  className={`absolute left-0 right-0 h-[2px] rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    menuOpen
-                      ? 'bg-white top-1/2 -translate-y-1/2 rotate-45'
-                      : `${isDarkHeader ? 'bg-white' : 'bg-[#0f0f11]'} group-hover:bg-white top-0 group-hover:-translate-y-[1px]`
-                  }`}
-                />
-                <span
-                  className={`absolute left-0 right-0 h-[2px] rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    menuOpen
-                      ? 'bg-white bottom-1/2 translate-y-1/2 -rotate-45'
-                      : `${isDarkHeader ? 'bg-white' : 'bg-[#0f0f11]'} group-hover:bg-white bottom-0 group-hover:translate-y-[1px]`
-                  }`}
-                />
-              </div>
+              <span className="menu-toggle__bars" aria-hidden="true">
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
@@ -171,7 +209,7 @@ export default function Navbar() {
                   <button
                     onClick={() => setMenuOpen(false)}
                     className="w-10 h-10 -mr-2 rounded-full hover:bg-zinc-100 flex items-center justify-center text-zinc-900 transition-all hover:scale-110"
-                    aria-label="Close menu"
+                    aria-label={lang === 'en' ? 'Close menu' : 'Tutup menu'}
                   >
                     <X className="w-6 h-6" />
                   </button>
@@ -198,18 +236,18 @@ export default function Navbar() {
                     }}
                     className="text-xs font-mono text-zinc-400 uppercase tracking-wider"
                   >
-                    Menu
+                    {t.nav.menu}
                   </motion.p>
 
-                  {/* Primary Large Links (Works, About us, Services) */}
+                  {/* Primary Large Links (Home, Works, Services) */}
                   <nav className="flex flex-col space-y-4">
                     {[
-                      { label: 'Works', path: '/portfolio' },
-                      { label: 'About us', path: '/aboutus' },
-                      { label: 'Services', path: '/service' },
+                      { label: t.nav.home, path: '/' },
+                      { label: t.nav.works, path: '/portfolio' },
+                      { label: t.nav.services, path: '/service' },
                     ].map((item) => (
                       <motion.div
-                        key={item.label}
+                        key={item.path}
                         variants={{
                           hidden: { opacity: 0, x: 20 },
                           visible: { opacity: 1, x: 0 },
@@ -222,6 +260,22 @@ export default function Navbar() {
                         >
                           {item.label}
                         </Link>
+                        {item.path === '/service' && (
+                          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3.5">
+                            {serviceLines[lang].lines.map(({ id, icon: Icon, title }) => (
+                              <li key={id}>
+                                <Link
+                                  to={serviceLinePath(id)}
+                                  onClick={() => setMenuOpen(false)}
+                                  className="inline-flex items-center gap-2 text-sm text-[#55555c] hover:text-[#1649FF] transition-colors"
+                                >
+                                  <Icon className="w-4 h-4 shrink-0" />
+                                  {italicize(title, lang)}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </motion.div>
                     ))}
                   </nav>
@@ -234,57 +288,9 @@ export default function Navbar() {
                     }}
                     className="pt-2"
                   >
-                    <Link
-                      to="/contact"
-                      onClick={() => setMenuOpen(false)}
-                      className="group/btn inline-flex items-center justify-center gap-1.5 rounded-[48px] bg-[#0f0f11] text-white hover:bg-black px-8 py-3.5 text-sm font-medium transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg active:translate-y-0 active:scale-95 shadow-md"
-                    >
-                      <RollingText text="Get in touch" />
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                    </Link>
-                  </motion.div>
-
-                  {/* Development Category Tags */}
-                  <motion.div
-                    variants={{
-                      hidden: { opacity: 0, y: 10 },
-                      visible: { opacity: 1, y: 0 },
-                    }}
-                    className="pt-6 border-t border-zinc-100 space-y-2.5"
-                  >
-                    <p className="text-xs font-medium text-zinc-400">Development</p>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-zinc-800 leading-relaxed font-normal">
-                      <span className="hover:text-black cursor-pointer">Web Development</span>
-                      <span className="hover:text-black cursor-pointer">Mobile App Development</span>
-                      <span className="hover:text-black cursor-pointer">iOS Apps</span>
-                      <span className="hover:text-black cursor-pointer">Android Apps</span>
-                      <span className="hover:text-black cursor-pointer">C# .NET</span>
-                      <span className="hover:text-black cursor-pointer">React JS</span>
-                      <span className="hover:text-black cursor-pointer">Next.js</span>
-                      <span className="hover:text-black cursor-pointer">Python</span>
-                      <span className="hover:text-black cursor-pointer">AI Development</span>
-                      <span className="hover:text-black cursor-pointer">Support & Maintenance</span>
-                      <span className="hover:text-black cursor-pointer">Code audit</span>
-                      <span className="hover:text-black cursor-pointer">QA</span>
-                    </div>
-                  </motion.div>
-
-                  {/* Design Category Tags */}
-                  <motion.div
-                    variants={{
-                      hidden: { opacity: 0, y: 10 },
-                      visible: { opacity: 1, y: 0 },
-                    }}
-                    className="space-y-2.5"
-                  >
-                    <p className="text-xs font-medium text-zinc-400">Design</p>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-zinc-800 leading-relaxed font-normal">
-                      <span className="hover:text-black cursor-pointer">Web Design</span>
-                      <span className="hover:text-black cursor-pointer">UI/UX Design</span>
-                      <span className="hover:text-black cursor-pointer">Design Concept</span>
-                      <span className="hover:text-black cursor-pointer">Design Systems</span>
-                      <span className="hover:text-black cursor-pointer">Interactive Prototyping</span>
-                    </div>
+                    <ArrowLink to="/contact" size="lg" onClick={() => setMenuOpen(false)}>
+                      {t.nav.getInTouch}
+                    </ArrowLink>
                   </motion.div>
                 </motion.div>
 
@@ -297,7 +303,7 @@ export default function Navbar() {
                     sumaralabs@gmail.com
                   </a>
                   <div className="flex items-center justify-between text-zinc-400 pt-1">
-                    <span>Prague • Jakarta</span>
+                    <span>{lang === 'en' ? 'Prague' : 'Praha'} • Jakarta</span>
                     <span>+420 603 410 127</span>
                   </div>
                 </div>

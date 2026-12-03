@@ -33,7 +33,7 @@ export default function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 ${
+              className={`relative rounded-xl p-8 flex flex-col justify-between transition-all duration-300 ${
                 pkg.isPopular
                   ? 'bg-gradient-to-b from-primary-950/40 via-[#0e1220] to-[#090b14] border-2 border-primary-500 shadow-2xl shadow-primary-500/10 lg:-translate-y-2'
                   : 'bg-white/[0.02] border border-white/[0.08] hover:border-white/20'
@@ -41,7 +41,7 @@ export default function PricingSection() {
             >
               {/* Popular Badge */}
               {pkg.isPopular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-md bg-primary-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5">
                   <Crown className="w-3.5 h-3.5" />
                   <span>Most Selected</span>
                 </div>
@@ -67,7 +67,7 @@ export default function PricingSection() {
                 </p>
 
                 {/* Price Display */}
-                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] mb-8">
+                <div className="p-4 rounded-[10px] bg-white/[0.03] border border-white/[0.06] mb-8">
                   <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block">
                     Starting from
                   </span>
@@ -103,7 +103,7 @@ export default function PricingSection() {
               <div className="pt-6 border-t border-white/[0.08]">
                 <Link
                   to={`/contact?package=${encodeURIComponent(pkg.title)}`}
-                  className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 ${
+                  className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-lg font-bold text-sm transition-all duration-200 ${
                     pkg.isPopular
                       ? 'bg-primary-600 hover:bg-primary-500 text-white shadow-lg shadow-primary-600/30'
                       : 'bg-white/10 hover:bg-white text-white hover:text-zinc-950 border border-white/10'

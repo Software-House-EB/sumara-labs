@@ -59,7 +59,7 @@ export default function TechStackMatrix() {
               <button
                 key={group.id}
                 onClick={() => setActiveTab(idx)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition-all duration-200 ${
                   isActive
                     ? 'bg-white text-zinc-950 shadow-xl shadow-white/10'
                     : 'bg-white/[0.04] text-zinc-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]'
@@ -83,7 +83,7 @@ export default function TechStackMatrix() {
           {techGroups[activeTab].items.map((tech, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-primary-500/40 transition-all flex flex-col justify-between group hover:-translate-y-0.5 hover:shadow-lg"
+              className="p-5 rounded-[10px] bg-white/[0.03] border border-white/[0.08] hover:border-primary-500/40 transition-all flex flex-col justify-between group hover:-translate-y-0.5 hover:shadow-lg"
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="w-2 h-2 rounded-full bg-primary-400" />

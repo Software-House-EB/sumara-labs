@@ -2,35 +2,14 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import logoDark from '../../assets/images/main-logo.png';
+import { useLanguage } from '../../context/LanguageContext';
 
 const placeholderLogos = [1, 2, 3, 4, 5, 6, 7, 8];
 
-const testimonials = [
-  {
-    id: 1,
-    text: "A partner who thinks along with you. Sumara Labs was instrumental in delivering our platform ahead of schedule. Their engineering quality and communication were absolutely top-notch throughout the collaboration.",
-    name: "Michael Moore",
-    title: "CTO, FinTech StartUp",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-  },
-  {
-    id: 2,
-    text: "Exceptional commercial clarity. Unlike other agencies, they didn't try to build things we didn't need. They focused on business value and delivered a reliable system that scaled seamlessly.",
-    name: "Sarah Jenkins",
-    title: "Product VP, HealthTech Enterprise",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
-  },
-  {
-    id: 3,
-    text: "Their organization and skill level are excellent. Sumara Labs hires very skilled engineers and designers who understand commercial product goals from day one and deliver with extreme precision.",
-    name: "David Chen",
-    title: "Head of Engineering, ScioPay FX",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-  },
-];
-
 export default function SocialProofBar() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { t, lang } = useLanguage();
+  const testimonials = t.socialProof.testimonials;
 
   const prev = () => {
     setCurrentIndex((prevIdx) => (prevIdx === 0 ? testimonials.length - 1 : prevIdx - 1));
@@ -43,7 +22,7 @@ export default function SocialProofBar() {
   const current = testimonials[currentIndex];
 
   return (
-    <section className="relative z-20 bg-white py-12 sm:py-16 lg:py-20">
+    <section className="relative z-20 bg-white pt-12 sm:pt-16 lg:pt-20 pb-20 sm:pb-24 lg:pb-28">
       <div className="section-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Clutch Proof, Heading & Navigation Arrows */}
@@ -57,17 +36,17 @@ export default function SocialProofBar() {
                   ))}
                 </div>
                 <span className="font-bold text-[#0f0f11] text-sm">5.0</span>
-                <span className="text-[#55555c] text-xs">/ 60+ Clutch reviews</span>
+                <span className="text-[#55555c] text-xs">{t.socialProof.reviewsLabel}</span>
               </div>
 
               {/* Title */}
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-medium tracking-tight text-[#0f0f11] leading-[1.12]">
-                Hear from <br className="hidden sm:inline" />
-                our clients
+                {t.socialProof.headingLine1} <br className="hidden sm:inline" />
+                {t.socialProof.headingLine2}
               </h2>
 
               <p className="mt-3 text-sm sm:text-base text-[#55555c] leading-relaxed max-w-[420px]">
-                Proven client satisfaction and verified recommendations reflecting our focus on high-impact, business-centric solutions.
+                {t.socialProof.subtitle}
               </p>
             </div>
 
@@ -76,14 +55,14 @@ export default function SocialProofBar() {
               <button
                 onClick={prev}
                 className="w-12 h-12 rounded-full border border-zinc-200 hover:border-zinc-400 bg-white flex items-center justify-center text-[#0f0f11] transition-all hover:scale-105 active:scale-95 shadow-sm"
-                aria-label="Previous testimonial"
+                aria-label={lang === 'en' ? 'Previous testimonial' : 'Testimoni sebelumnya'}
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={next}
                 className="w-12 h-12 rounded-full bg-[#1649FF] hover:bg-blue-700 flex items-center justify-center text-white transition-all hover:scale-105 active:scale-95 shadow-md shadow-blue-500/25"
-                aria-label="Next testimonial"
+                aria-label={lang === 'en' ? 'Next testimonial' : 'Testimoni berikutnya'}
               >
                 <ChevronRight className="w-5 h-5 text-white" />
               </button>
@@ -96,7 +75,7 @@ export default function SocialProofBar() {
 
           {/* Right Column: Interactive Testimonial Card */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-[24px] sm:rounded-[32px] bg-white border border-zinc-200/90 shadow-[0_4px_30px_rgba(0,0,0,0.04)] p-7 sm:p-10 md:p-12 overflow-hidden min-h-[260px] sm:min-h-[280px] flex flex-col justify-between">
+            <div className="relative rounded-[12px] sm:rounded-[16px] bg-white border border-zinc-200/90 shadow-[0_4px_30px_rgba(0,0,0,0.04)] p-7 sm:p-10 md:p-12 overflow-hidden min-h-[260px] sm:min-h-[280px] flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -136,7 +115,7 @@ export default function SocialProofBar() {
         {/* Trusted By: Auto Infinite Horizontal Scrolling Marquee */}
         <div className="mt-14 sm:mt-18 pt-10 sm:pt-14">
           <p className="text-center text-sm sm:text-base text-[#8e8e93] font-semibold mb-12 sm:mb-8">
-            Trusted by
+            {t.socialProof.trustedBy}
           </p>
 
           {/* Marquee Wrapper with smooth side gradient fades */}
@@ -150,7 +129,7 @@ export default function SocialProofBar() {
                 >
                   <img
                     src={logoDark}
-                    alt="Partner logo"
+                    alt={lang === 'en' ? 'Partner logo' : 'Logo mitra'}
                     className="h-6 sm:h-7 w-auto object-contain select-none"
                   />
                 </div>

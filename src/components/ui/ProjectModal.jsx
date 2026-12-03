@@ -37,7 +37,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-[24px] sm:rounded-[32px] shadow-2xl z-10 text-[#0f0f11] border border-zinc-200"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-[12px] sm:rounded-[16px] shadow-2xl z-10 text-[#0f0f11] border border-zinc-200"
           >
             {/* Close Button */}
             <button
@@ -59,10 +59,10 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
               <div className="absolute bottom-6 left-6 right-6">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-wider rounded-full bg-[#0f0f11] text-white">
+                  <span className="px-3 py-1 text-xs font-mono font-semibold uppercase tracking-wider rounded-md bg-[#0f0f11] text-white">
                     {project.category}
                   </span>
-                  <span className="px-3 py-1 text-xs font-mono text-zinc-700 rounded-full bg-white/80 backdrop-blur-md border border-zinc-200">
+                  <span className="px-3 py-1 text-xs font-mono text-zinc-700 rounded-md bg-white/80 backdrop-blur-md border border-zinc-200">
                     {project.year}
                   </span>
                 </div>
@@ -80,7 +80,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             <div className="p-6 sm:p-10 space-y-10">
               {/* Metrics Grid */}
               {project.impact && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-2xl bg-zinc-50 border border-zinc-200">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-[10px] bg-zinc-50 border border-zinc-200">
                   {project.impact.map((item, idx) => (
                     <div key={idx} className="space-y-1 text-center sm:text-left">
                       <p className="text-3xl sm:text-4xl font-medium text-[#0f0f11] tracking-tight">
@@ -143,7 +143,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   {project.techStack.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1.5 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 border border-zinc-200"
+                      className="px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-100 text-zinc-800 border border-zinc-200"
                     >
                       {tech}
                     </span>
@@ -159,7 +159,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 <Link
                   to="/contact"
                   onClick={onClose}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[48px] bg-[#0f0f11] hover:bg-black text-white font-medium text-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-black/20 active:translate-y-0 active:scale-95 group/btn"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[20px] btn-cta-soft font-medium text-sm transition-all duration-500 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-95 group/btn"
                 >
                   <RollingText text="Discuss This Architecture" />
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
