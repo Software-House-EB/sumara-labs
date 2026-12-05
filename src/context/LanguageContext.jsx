@@ -21,6 +21,9 @@ export function LanguageProvider({ children }) {
       // ignore storage errors
     }
     document.documentElement.lang = lang;
+    const { title, description } = translations[lang].meta;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [lang]);
 
   const toggleLang = () => {

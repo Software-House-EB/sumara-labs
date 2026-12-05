@@ -62,9 +62,7 @@ export const aiServices = [
 
 // Website previews shown one at a time in the slider
 export const webWorks = [
-  { id: 'web-1', image: null },
-  { id: 'web-2', image: null },
-  { id: 'web-3', image: null },
+  { id: 'web-1', image: '/previews/pentens.jpg', title: 'Pentens Indonesia', url: 'https://pentens.co.id/' },
 ];
 
 export const showcaseText = {

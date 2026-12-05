@@ -1,5 +1,10 @@
 export const translations = {
   id: {
+    meta: {
+      title: 'Sumara Labs | Jasa Pembuatan Website, Aplikasi & Solusi AI',
+      description:
+        'Sumara Labs menyediakan jasa pembuatan website, aplikasi bisnis, dan solusi digital berbasis AI untuk usaha rintisan serta perusahaan.',
+    },
     nav: {
       getInTouch: 'Hubungi kami',
       menu: 'Menu',
@@ -11,10 +16,10 @@ export const translations = {
       letsTalk: 'Chat dengan kami',
     },
     hero: {
-      titleLine1: 'Bangun Aplikasi Anda',
-      titleLine2: 'Kurang dari 1 hari',
+      titleLine1: 'Kami Ciptakan',
+      titleLine2: 'Kebutuhan Digital Anda',
       subtitle:
-        'Website, aplikasi bisnis, automation, dan prompt AI untuk usaha rintisan serta perusahaan, dari konsep hingga peluncuran.',
+        'Jasa website, aplikasi bisnis, dan solusi AI.',
       ctaPrimary: 'Buat proyek Anda',
       ctaSecondary: 'Lihat layanan kami',
     },
@@ -348,6 +353,11 @@ export const translations = {
   },
 
   en: {
+    meta: {
+      title: 'Sumara Labs | Websites, Business Apps & AI Solutions',
+      description:
+        'Sumara Labs builds websites, business apps, and AI-powered digital solutions for startups and enterprises.',
+    },
     nav: {
       getInTouch: 'Get in touch',
       menu: 'Menu',
@@ -359,10 +369,10 @@ export const translations = {
       letsTalk: 'Chat with us',
     },
     hero: {
-      titleLine1: 'Build Your App',
-      titleLine2: 'in Less than a Day',
+      titleLine1: 'We Create Your',
+      titleLine2: 'Digital Needs',
       subtitle:
-        'Websites, business apps, automation, and AI prompts for startups and enterprises, from concept to launch.',
+        'Websites, business apps, and AI solutions.',
       ctaPrimary: "Create your project",
       ctaSecondary: 'View our services',
     },

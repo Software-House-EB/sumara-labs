@@ -61,7 +61,7 @@ export default function Footer() {
               <li><Link to="/contact" className="hover:text-white transition-colors">{t.footer.companyLinks.contact}</Link></li>
             </ul>
             <div className="pt-3 text-xs text-zinc-400 space-y-1">
-              <p className="text-white font-medium">{lang === 'en' ? 'Prague' : 'Praha'} • Jakarta</p>
+              <p className="text-white font-medium">{lang === 'en' ? 'Prague' : 'Praha'} • Tangerang</p>
               <p>+420 603 410 127</p>
             </div>
           </div>

@@ -12,15 +12,15 @@ export const founders = [
 // PLACEHOLDERS: replace with the real details. Set `mapQuery` to the full address
 // or the Google Maps business name to show the map; while empty a box is shown.
 export const office = {
-  name: 'Sumara Labs Jakarta',
+  name: 'Sumara Labs Alam Sutera',
   addressLines: {
-    id: ['Nama jalan dan nomor', 'Kecamatan, Kota', 'Provinsi, Kode pos'],
-    en: ['Street name and number', 'District, City', 'Province, Postal code'],
+    id: ['Alam Sutera', 'Tangerang, Banten, Indonesia'],
+    en: ['Alam Sutera', 'Tangerang, Banten, Indonesia'],
   },
-  hours: { id: 'Jam operasional', en: 'Opening hours' },
+  hours: { id: '24 jam', en: '24 hours' },
   phone: '+62 8xx-xxxx-xxxx',
-  website: 'www.domain-anda.com',
-  mapQuery: '',
+  website: 'sumaralabs.com',
+  mapQuery: 'Alam Sutera, Tangerang, Banten, Indonesia',
 };
 
 export const officeText = {

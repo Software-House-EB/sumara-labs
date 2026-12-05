@@ -17,27 +17,15 @@
 // },
 export const projects = [
   {
-    id: 'sumara-website',
-    image: '/previews/sumara-website.png',
+    id: 'pentens',
+    image: '/previews/pentens.jpg',
+    url: 'https://pentens.co.id/',
     category: 'Company Profile',
-    title: { id: 'Website Sumara Labs', en: 'Sumara Labs Website' },
-    desc: { id: 'Website profil dua bahasa dengan asisten tanya jawab dan katalog layanan.', en: 'A bilingual profile website with a Q&A assistant and a service catalogue.' },
-  },
-  {
-    id: 'ordering',
-    layout: 'shop',
-    theme: 'from-violet-800 to-amber-400',
-    category: { id: 'Aplikasi Bisnis', en: 'Business App' },
-    title: { id: 'Web Pemesanan', en: 'Ordering Website' },
-    desc: { id: 'Pelanggan memesan secara online, pesanan masuk rapi dalam satu dasbor.', en: 'Customers order online and every order lands neatly in one dashboard.' },
-  },
-  {
-    id: 'ads',
-    layout: 'hero',
-    theme: 'from-orange-700 to-rose-400',
-    category: { id: 'Aplikasi Bisnis', en: 'Business App' },
-    title: { id: 'Web Iklan & Promosi', en: 'Ads & Promo Website' },
-    desc: { id: 'Halaman promosi produk dengan tombol langsung untuk menghubungi atau membeli.', en: 'A product promo page with direct buttons to contact or buy.' },
+    title: { id: 'Pentens Indonesia', en: 'Pentens Indonesia' },
+    desc: {
+      id: 'Company profile spesialis waterproofing & flooring, dengan SEO teratas di bidang waterproofing di Indonesia.',
+      en: 'Company profile for a waterproofing & flooring specialist, with top SEO for waterproofing in Indonesia.',
+    },
   },
 ];
 

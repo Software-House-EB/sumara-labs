@@ -11,6 +11,7 @@ import { useLanguage } from '../../context/LanguageContext';
  *   featured     blue border for the package we want to sell
  *   cornerIcon   illustration from PackageIcons for the top-right corner
  *   alignRows    reserve header height so prices line up across a row of cards
+ *   compact      tighter spacing, for a shorter card
  *   title, description, currency, price, unit
  *   ctaTo, ctaLabel, note
  *   features, featuresLabel
@@ -19,6 +20,7 @@ export default function PricingCard({
   featured = false,
   cornerIcon: CornerIcon,
   alignRows = false,
+  compact = false,
   title,
   description,
   currency = 'Rp',
@@ -45,7 +47,7 @@ export default function PricingCard({
         <CornerIcon className="absolute -top-8 right-3 sm:right-5 z-10 h-16 sm:h-[72px] w-auto rotate-6 drop-shadow-[0_8px_12px_rgba(249,115,22,0.35)]" />
       )}
 
-      <div className="relative h-full p-6 sm:p-7 flex flex-col">
+      <div className={`relative h-full flex flex-col ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-7'}`}>
         <div>
           <div className={alignRows ? 'md:min-h-[150px]' : ''}>
             <h3 className={`text-xl sm:text-2xl font-semibold tracking-tight leading-snug ${CornerIcon ? 'pr-12' : ''}`}>{italicize(title, lang)}</h3>
@@ -54,20 +56,20 @@ export default function PricingCard({
             </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-end gap-x-2">
+          <div className={`flex flex-wrap items-end gap-x-2 ${compact ? 'mt-4' : 'mt-6'}`}>
             {currency && <span className="self-start mt-1 text-sm font-semibold text-zinc-400">{currency}</span>}
             <span className="text-4xl xl:text-[44px] font-bold tracking-tight leading-none">{price}</span>
             <span className="text-sm mb-1 text-zinc-500">{unit}</span>
           </div>
 
-          <div className="mt-6">
+          <div className={compact ? 'mt-4' : 'mt-6'}>
             <ArrowLink
               to={ctaTo}
               variant={featured ? 'primary' : 'secondary'}
               size="lg"
               arrow
               block
-              className="!h-auto min-h-[56px] py-3 !whitespace-normal text-center !leading-snug"
+              className={`!h-auto py-3 !whitespace-normal text-center !leading-snug ${compact ? 'min-h-[48px]' : 'min-h-[56px]'}`}
             >
               {ctaLabel}
             </ArrowLink>
@@ -81,13 +83,13 @@ export default function PricingCard({
           )}
         </div>
 
-        <div className="mt-7 pt-6 border-t border-zinc-100">
+        <div className={`border-t border-zinc-100 ${compact ? 'mt-4 pt-4' : 'mt-7 pt-6'}`}>
           {featuresLabel && (
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
+            <p className={`${compact ? 'mb-3' : 'mb-4'} text-[11px] font-semibold uppercase tracking-widest text-zinc-400`}>
               {featuresLabel}
             </p>
           )}
-          <ul className="grid grid-cols-1 gap-3">
+          <ul className={`grid grid-cols-1 ${compact ? 'gap-2' : 'gap-3'}`}>
             {features.map((feature) => (
               <li
                 key={feature}

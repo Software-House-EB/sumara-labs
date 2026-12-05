@@ -42,7 +42,7 @@ function WebSlider({ text }) {
 
   return (
     <div
-      className="relative min-h-[260px] sm:min-h-[380px] overflow-hidden rounded-xl bg-[#f3f4f6]"
+      className="relative min-h-[270px] sm:min-h-[380px] overflow-hidden rounded-xl bg-[#f3f4f6]"
       onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
       onPointerLeave={() => setPaused(false)}
     >
@@ -62,7 +62,25 @@ function WebSlider({ text }) {
         {webWorks.map((work, i) => (
           <div key={work.id} aria-hidden={i !== index} className="relative h-full w-full shrink-0 select-none">
             {work.image ? (
-              <img src={work.image} alt={`${text.webTitle} ${i + 1}`} draggable={false} className="absolute inset-0 h-full w-full object-cover object-top" />
+              <>
+                {/* Screenshot in a small browser window, with room left for the link */}
+                <div className="flex h-full items-center justify-center px-4 pt-4 pb-16 sm:px-10 sm:pt-8 sm:pb-20">
+                  <div className="w-full overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]">
+                    <div className="flex gap-1.5 border-b border-zinc-200 bg-zinc-50 px-3 py-2">
+                      {['bg-red-400', 'bg-amber-400', 'bg-green-400'].map((c) => (
+                        <span key={c} className={`h-2 w-2 rounded-full ${c}`} />
+                      ))}
+                    </div>
+                    <img src={work.image} alt={work.title || `${text.webTitle} ${i + 1}`} draggable={false} className="block h-auto w-full" />
+                  </div>
+                </div>
+                {work.url && (
+                  <a href={work.url} target="_blank" rel="noopener noreferrer" tabIndex={i === index ? 0 : -1} className="absolute bottom-4 right-4 inline-flex items-center rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#0f0f11] shadow-md hover:text-[#1649FF]">
+                    {work.title}
+                    <ArrowUpRight className="ml-1 h-4 w-4" />
+                  </a>
+                )}
+              </>
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-3 text-zinc-400">
                 <ImageIcon className="h-10 w-10" />
@@ -73,18 +91,20 @@ function WebSlider({ text }) {
         ))}
       </motion.div>
 
-      <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
-        {webWorks.map((work, i) => (
-          <button
-            key={work.id}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`${text.webTitle} ${i + 1}`}
-            aria-current={i === index}
-            className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-[#1649FF]' : 'w-2 bg-zinc-300'}`}
-          />
-        ))}
-      </div>
+      {total > 1 && (
+        <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
+          {webWorks.map((work, i) => (
+            <button
+              key={work.id}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`${text.webTitle} ${i + 1}`}
+              aria-current={i === index}
+              className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-[#1649FF]' : 'w-2 bg-zinc-300'}`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -103,6 +123,7 @@ export default function ShowcaseSection() {
             <WebSlider text={text} />
             <PricingCard
               featured
+              compact
               cornerIcon={FlameIcon}
               title={ib.title}
               description={ib.desc}

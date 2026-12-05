@@ -303,7 +303,7 @@ export default function Navbar({ onVisibleChange }) {
                     sumaralabs@gmail.com
                   </a>
                   <div className="flex items-center justify-between text-zinc-400 pt-1">
-                    <span>{lang === 'en' ? 'Prague' : 'Praha'} • Jakarta</span>
+                    <span>{lang === 'en' ? 'Prague' : 'Praha'} • Tangerang</span>
                     <span>+420 603 410 127</span>
                   </div>
                 </div>

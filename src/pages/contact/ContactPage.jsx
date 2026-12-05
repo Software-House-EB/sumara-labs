@@ -338,7 +338,7 @@ export default function ContactPage() {
                       <strong className="font-semibold text-zinc-900">{lang === 'en' ? 'Prague' : 'Praha'}:</strong> Mezibranská 1668/5, New Town, 111 00 Prague 1
                     </p>
                     <p className="text-xs text-[#55555c] leading-relaxed">
-                      <strong className="font-medium text-zinc-800">Jakarta:</strong> {cp.jakartaHubLabel}
+                      <strong className="font-medium text-zinc-800">Alam Sutera, Tangerang:</strong> {cp.jakartaHubLabel}
                     </p>
                   </div>
                 </div>

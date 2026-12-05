@@ -2,13 +2,9 @@ import React, { useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
-// TEMPORARY video from another studio. To use our own: put the file at
-// public/videos/showreel.mp4 and replace the list with
-// [{ src: '/videos/showreel.mp4', type: 'video/mp4' }]
-const SOURCES = [
-  { src: 'https://cms.shakuro.com/api/media/file/showreel-home.webm', type: 'video/webm' },
-  { src: 'https://cms.shakuro.com/api/media/file/showreel-home.mp4', type: 'video/mp4' },
-];
+// Our own showreel (16:9). The video has its own title cards in the top corners
+// and captions at the bottom centre, so the controls sit in the bottom corners.
+const SOURCES = [{ src: '/videos/showreel.mp4', type: 'video/mp4' }];
 
 export default function ShowreelSection() {
   const videoRef = useRef(null);
@@ -37,12 +33,12 @@ export default function ShowreelSection() {
 
   return (
     <section className="px-2 sm:px-4 md:px-8 xl:px-10 pb-10 lg:pb-16 bg-white">
-      <div className="mx-auto w-full max-w-[1760px]">
+      <div className="mx-auto w-full max-w-[1440px]">
         <div
           onClick={togglePlay}
-          className="relative z-10 flex w-full cursor-pointer justify-center overflow-hidden rounded-[10px] md:rounded-[16px] h-[360px] sm:h-[360px] md:h-[460px] lg:h-[620px] xl:h-[680px] bg-zinc-950 group"
+          className="relative z-10 flex w-full cursor-pointer justify-center overflow-hidden rounded-[10px] md:rounded-[16px] aspect-video bg-zinc-100 group"
         >
-          {/* Looping Showreel Video (Exact Shakuro Agency Video Stream) */}
+          {/* Looping showreel video */}
           <video
             ref={videoRef}
             autoPlay
@@ -50,6 +46,7 @@ export default function ShowreelSection() {
             muted={isMuted}
             playsInline
             preload="auto"
+            poster="/videos/showreel-poster.jpg"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           >
             {SOURCES.map((source) => (
@@ -58,15 +55,15 @@ export default function ShowreelSection() {
             Your browser does not support the video tag.
           </video>
 
-          {/* Top Label & Sound Control */}
-          <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-20 pointer-events-auto">
-            <span className="px-4 py-1.5 rounded-md text-xs font-mono font-medium text-white bg-black/40 backdrop-blur-md border border-white/10">
+          {/* Label & sound control */}
+          <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between z-20 pointer-events-none">
+            <span className="hidden lg:inline-block px-4 py-1.5 rounded-md text-xs font-mono font-medium text-white bg-black/40 backdrop-blur-md border border-white/10">
               {t.showreel.badge}
             </span>
 
             <button
               onClick={toggleMute}
-              className="w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white transition-all"
+              className="pointer-events-auto ml-auto w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white transition-all"
               aria-label={lang === 'en' ? 'Toggle sound' : 'Nyalakan atau matikan suara'}
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}

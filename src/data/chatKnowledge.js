@@ -221,10 +221,10 @@ export const intents = [
   },
   {
     id: 'location',
-    keywords: ['lokasi', 'kantor', 'alamat', 'dimana', 'di mana', 'where', 'office', 'location', 'address', 'prague', 'praha', 'jakarta', 'indonesia', 'ceko', 'czech'],
+    keywords: ['lokasi', 'kantor', 'alamat', 'dimana', 'di mana', 'where', 'office', 'location', 'address', 'prague', 'praha', 'jakarta', 'tangerang', 'alam sutera', 'indonesia', 'ceko', 'czech'],
     answer: {
-      id: 'Kami punya dua pusat: Praha (Eropa Tengah) untuk koordinasi enterprise & mitra Eropa, dan Jakarta sebagai basis produksi Asia Tenggara. Kami melayani klien secara remote di seluruh dunia.',
-      en: 'We have two hubs: Prague (Central Europe) for enterprise coordination & European partners, and Jakarta as our Southeast Asia production base. We work with clients remotely worldwide.',
+      id: 'Kami punya dua pusat: Praha (Eropa Tengah) untuk koordinasi enterprise & mitra Eropa, dan Alam Sutera, Tangerang sebagai basis produksi Asia Tenggara. Kami melayani klien secara remote di seluruh dunia.',
+      en: 'We have two hubs: Prague (Central Europe) for enterprise coordination & European partners, and Alam Sutera, Tangerang as our Southeast Asia production base. We work with clients remotely worldwide.',
     },
     actions: [{ label: { id: 'Info kontak', en: 'Contact info' }, to: '/contact' }],
   },

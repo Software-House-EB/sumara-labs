@@ -20,7 +20,7 @@ export const saasApps = [
 
 export const serviceLines = {
   id: {
-    heading: 'Satu studio, tiga layanan',
+    heading: 'Layanan Kami',
     subtitle: 'Dari website sampai AI automation. Pilih yang Anda butuhkan, atau gabungkan semuanya.',
     tabsLabel: 'Kategori layanan',
     priceNote: 'Lingkup dan harga disepakati sebelum mulai.',
@@ -88,7 +88,7 @@ export const serviceLines = {
   },
 
   en: {
-    heading: 'One studio, three services',
+    heading: 'Our services',
     subtitle: 'From websites to AI automation. Pick what you need, or combine them all.',
     tabsLabel: 'Service categories',
     priceNote: 'Scope and price are agreed before kickoff.',
