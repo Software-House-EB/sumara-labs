@@ -92,13 +92,13 @@ export const translations = {
         badge: 'Company Profile',
         durationBadge: '< 24 Jam',
         title: 'Company Profile',
-        desc: 'Website profil perusahaan Anda, tayang dalam kurang dari 24 jam.',
+        desc: 'Website profil perusahaan Anda, selesai dalam kurang dari 24 jam.',
         deliverablesLabel: 'Lingkup Pekerjaan',
         deliverables: [
           'Website profil perusahaan yang nyaman di semua layar',
           'Tampilan interaktif dengan tata letak khusus',
           'Integrasi formulir, basis data & API',
-          'Tayang di domain Anda sendiri',
+          'Selesai dipasang di domain Anda sendiri',
           'Kepemilikan kode sumber 100% penuh',
           'Komunikasi langsung & serah terima demo',
         ],
@@ -113,33 +113,33 @@ export const translations = {
     process: {
       heading: 'Mengapa Memilih Sumara Labs?',
       subtitle:
-        'Pengembangan perangkat lunak modern yang cepat, praktis, dan stabil.',
+        'Pengembangan solusi digital modern yang cepat, aman, dan terpercaya.',
       cta: 'Konsultasi dengan kami',
       points: [
         {
           number: '01',
-          title: 'Pengalaman perusahaan multinasional',
-          desc: 'Para pendiri kami membawa pengalaman terbukti dari perusahaan multinasional terkemuka, memadukan strategi bisnis yang tajam dengan keahlian rekayasa yang solid untuk menghadirkan produk berdampak tinggi.',
+          title: 'Berpengalaman di perusahaan multinasional',
+          desc: 'Para pendiri kami pernah berkarier di perusahaan multinasional. Pengalaman tersebut kami terapkan untuk menghadirkan solusi yang benar-benar bermanfaat bagi bisnis Anda.',
         },
         {
           number: '02',
-          title: 'Terjangkau dan sepadan dengan harga',
-          desc: 'Pengembangan perangkat lunak premium tanpa tambahan biaya ala agensi besar. Kami menyediakan harga transparan yang terjangkau untuk memberikan nilai maksimal di setiap investasi.',
+          title: 'Harga jelas dan terjangkau',
+          desc: 'Biaya disampaikan sejak awal, tanpa tambahan tersembunyi. Setiap rupiah yang Anda keluarkan sepadan dengan hasil yang Anda terima.',
         },
         {
           number: '03',
-          title: 'Mitra yang terpercaya',
-          desc: 'Kami mengambil kepemilikan penuh atas proyek Anda, menjaga transparansi total, jadwal pengiriman yang dapat diprediksi, dan komunikasi yang jelas dari awal hingga peluncuran.',
+          title: 'Hasil sepenuhnya milik Anda',
+          desc: 'Setelah proyek selesai, website atau aplikasi beserta seluruh file pembuatannya menjadi milik Anda. Anda bebas mengembangkannya kapan saja.',
         },
         {
           number: '04',
-          title: 'Garansi gratis dan masukan terbuka',
-          desc: 'Kami menjamin setiap kode yang kami bangun dengan garansi pasca peluncuran gratis, perbaikan bug gratis, dan siklus masukan terbuka agar produk Anda meluncur dengan tenang.',
+          title: 'Garansi gratis sampai sesuai ekspektasi',
+          desc: 'Ada bagian yang belum sesuai atau mengalami kendala? Kami memperbaikinya tanpa biaya hingga hasilnya sesuai dengan ekspektasi yang disepakati bersama.',
         },
         {
           number: '05',
-          title: 'Dukungan penuh 24/7',
-          desc: 'Tantangan teknis dan kebutuhan mendesak tidak berhenti di luar jam kerja. Tim kami siap sedia kapan saja untuk membantu, memantau, dan menjaga sistem Anda berjalan lancar.',
+          title: 'Dukungan 24 jam',
+          desc: 'Kendala dapat muncul kapan saja, termasuk malam hari dan akhir pekan. Tim kami siap membantu agar bisnis Anda tetap berjalan lancar.',
         },
       ],
     },
@@ -170,7 +170,7 @@ export const translations = {
       eyebrow: 'Layanan & Paket',
       heading: 'Web, aplikasi bisnis, automation, dan AI dalam satu studio',
       startingFrom: 'Mulai dari',
-      faqHeading: 'Pertanyaan yang Sering Diajukan',
+      faqHeading: 'Pertanyaan yang Sering Ditanyakan',
       packages: [
         {
           id: 'pkg-business',
@@ -214,20 +214,24 @@ export const translations = {
       ],
       faqs: [
         {
-          q: 'Seberapa cepat tim dapat memulai pengembangan?',
-          a: 'Biasanya dalam 3 hingga 5 hari kerja setelah sesi diskusi teknis awal. Kami langsung menugaskan arsitek utama dan pengembang khusus untuk proyek Anda.',
+          q: 'Saya tidak paham soal teknis. Apakah tetap bisa pesan?',
+          a: 'Tentu bisa. Cukup ceritakan usaha Anda dan apa yang ingin dibuat, dengan bahasa sehari-hari saja. Kami bantu menyusun kebutuhannya dan menjelaskan setiap langkahnya.',
         },
         {
-          q: 'Siapa pemilik kode dan kekayaan intelektualnya?',
-          a: 'Anda memiliki 100% kode sumber, kekayaan intelektual, desain arsitektur, dan konfigurasi infrastruktur sejak Hari Pertama. Tanpa ketergantungan vendor.',
+          q: 'Berapa biayanya?',
+          a: 'Tergantung apa yang Anda butuhkan. Aplikasi bisnis mulai dari Rp 5.000.000. Rincian pekerjaan dan harganya kita sepakati dulu sebelum mulai, jadi tidak ada biaya tersembunyi.',
         },
         {
-          q: 'Bisakah kami menyewa tim pengembang bulanan khusus?',
-          a: 'Ya. Selain paket lingkup tetap, kami menyediakan tim senior khusus (pengembang aplikasi dan AI) dengan sistem langganan bulanan, kanal komunikasi khusus, dan laporan harian.',
+          q: 'Berapa lama pengerjaannya?',
+          a: 'Website profil perusahaan bisa selesai dalam kurang dari 24 jam. Untuk aplikasi atau kebutuhan khusus, lamanya mengikuti banyaknya fitur, dan perkiraannya kami sampaikan sebelum mulai. Pengerjaan biasanya dimulai 3 sampai 5 hari kerja setelah diskusi awal.',
         },
         {
-          q: 'Bagaimana penanganan pemeliharaan & garansi pasca peluncuran?',
-          a: 'Setiap paket dilengkapi garansi gratis 30 hingga 60 hari pasca peluncuran yang mencakup perbaikan bug, pemantauan performa, dan dokumentasi serah terima. Paket dukungan lanjutan juga tersedia.',
+          q: 'Setelah jadi, apakah website atau aplikasinya milik saya?',
+          a: 'Ya, sepenuhnya milik Anda, termasuk semua file pembuatannya. Anda tidak terikat harus terus memakai jasa kami.',
+        },
+        {
+          q: 'Bagaimana kalau ada yang error setelah selesai?',
+          a: 'Ada garansi gratis 30 sampai 60 hari setelah selesai, tergantung paketnya. Kalau ada yang bermasalah, kabari kami dan akan kami perbaiki. Setelah masa garansi, tersedia juga paket perawatan lanjutan.',
         },
       ],
     },
@@ -449,33 +453,33 @@ export const translations = {
     process: {
       heading: 'Why Choose Sumara Labs?',
       subtitle:
-        'Fast, transparent, and hassle free modern software development.',
+        'Fast, secure, and trusted modern digital solution development.',
       cta: 'Ask questions or consult with us',
       points: [
         {
           number: '01',
           title: 'Multinational company experience',
-          desc: 'Our founders bring proven experience from leading multinational companies, combining deep business strategy with robust engineering skills to deliver high impact products.',
+          desc: 'Our founders have built their careers at multinational companies. We apply that experience to deliver solutions that genuinely benefit your business.',
         },
         {
           number: '02',
-          title: 'Affordable and worth the price',
-          desc: 'Premium software development without enterprise markups. We provide transparent, accessible pricing designed to give you maximum value for every investment.',
+          title: 'Clear and affordable pricing',
+          desc: 'Costs are shared from the start, with no hidden extras. What you pay is matched by the results you receive.',
         },
         {
           number: '03',
-          title: 'Trusted partner',
-          desc: 'We take genuine ownership of your product, maintaining total transparency, predictable delivery schedules, and clear communication from kickoff to launch.',
+          title: 'The result is entirely yours',
+          desc: 'Once the project is finished, the website or app and all its source files belong to you. You are free to develop it further at any time.',
         },
         {
           number: '04',
-          title: 'Free warranty and feedback',
-          desc: 'We stand by everything we build with complimentary post launch warranty coverage, free bug fixes, and open feedback rounds so your product launches with complete peace of mind.',
+          title: 'Free warranty until it meets your expectations',
+          desc: 'Something not quite right or not working? We fix it at no cost until the result meets the expectations we agreed on together.',
         },
         {
           number: '05',
-          title: '24/7 dedicated support',
-          desc: 'Tech challenges and urgent needs do not stop after business hours. Our team is available around the clock to assist, monitor, and keep your systems operating smoothly.',
+          title: '24 hour support',
+          desc: 'Issues can arise at any time, including nights and weekends. Our team is ready to help keep your business running smoothly.',
         },
       ],
     },
@@ -550,20 +554,24 @@ export const translations = {
       ],
       faqs: [
         {
-          q: 'How quickly can our team begin development?',
-          a: 'Typically within 3 to 5 business days after the initial technical discovery session. We assign dedicated lead architects and engineers right away.',
+          q: "I'm not a technical person. Can I still order?",
+          a: "Of course. Just tell us about your business and what you want to build, in everyday words. We'll help shape the requirements and explain each step.",
         },
         {
-          q: 'Who owns the code and intellectual property?',
-          a: 'You own 100% of the code, intellectual property, architecture designs, and infrastructure configurations from Day 1. Zero proprietary vendor lock in.',
+          q: 'How much does it cost?',
+          a: "It depends on what you need. Business apps start from Rp 5,000,000. We agree on the work and the price before starting, so there are no hidden fees.",
         },
         {
-          q: 'Can we hire a dedicated monthly engineering squad?',
-          a: 'Yes. In addition to our fixed scope packages, we provide dedicated senior squads (Full Stack + AI Engineers) on monthly sprint retainers with dedicated Slack channels and daily async standups.',
+          q: 'How long does it take?',
+          a: 'A company profile website can be live in under 24 hours. For apps or custom work, it depends on the number of features, and we give you an estimate before starting. Work usually begins 3 to 5 business days after our first discussion.',
         },
         {
-          q: 'How do you handle post launch maintenance & warranty?',
-          a: 'Every package comes with 30 to 60 days of complimentary post launch warranty covering bug fixes, performance monitoring, and handover documentation. Ongoing SLA support retainers are also available.',
+          q: 'Once it is finished, do I own the website or app?',
+          a: "Yes, it's entirely yours, including all the files used to build it. You are not tied to keep using our services.",
+        },
+        {
+          q: 'What if something breaks after it is finished?',
+          a: "You get a free 30 to 60 day warranty after launch, depending on the package. If something goes wrong, let us know and we'll fix it. Ongoing care plans are also available after that.",
         },
       ],
     },

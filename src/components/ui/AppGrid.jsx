@@ -18,7 +18,7 @@ export default function AppGrid({ items }) {
             <span className={`flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-md ${placeholder ? 'border-2 border-dashed border-zinc-300' : 'bg-gradient-to-br from-[#3d6bff] to-[#0f37d9] shadow-[0_10px_22px_-10px_rgba(22,73,255,0.55)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_32px_-12px_rgba(22,73,255,0.7)]'}`}>
               <Icon className={`h-8 w-8 sm:h-9 sm:w-9 ${placeholder ? 'text-zinc-400' : 'text-white'}`} strokeWidth={1.75} />
             </span>
-            <span className="mt-4 text-sm sm:text-base font-semibold leading-snug text-[#111827]">{italicize(label, lang)}</span>
+            <span className="mt-4 whitespace-pre-line text-sm sm:text-base font-semibold leading-snug text-[#111827]">{italicize(label, lang)}</span>
             {price && (
               <span className="mt-1 text-sm font-bold text-[#111827]">
                 {price}

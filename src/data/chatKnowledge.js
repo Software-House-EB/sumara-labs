@@ -56,7 +56,7 @@ export const intents = [
     id: 'instant-build',
     keywords: ['instant', 'instan', 'sehari', 'satu hari', '1 hari', 'sehari jadi', 'kilat', 'express', 'mvp', 'one day', '24 jam', '24 hours', 'demo investor', 'investor demo', 'urgent', 'mendesak', 'in a day', 'within a day', 'same day', 'landing', 'landing page', 'satu halaman', 'one page', 'single page', 'onepage', 'waitlist', 'daftar tunggu', 'halaman promo', 'campaign page', 'company profile', 'compro', 'profil perusahaan', 'website perusahaan', 'web perusahaan', 'company website', 'showcase', 'corporate', 'korporat', 'website bisnis', 'business website', 'cms'],
     answer: {
-      id: 'Company Profile: website profil perusahaan Anda tayang dalam kurang dari sehari, mulai Rp 1.500.000 / proyek.\n\nTermasuk: website yang nyaman di semua layar, tampilan khusus, integrasi formulir/basis data/API, tayang di domain Anda, dan 100% kepemilikan kode.',
+      id: 'Company Profile: website profil perusahaan Anda selesai dalam kurang dari sehari, mulai Rp 1.500.000 / proyek.\n\nTermasuk: website yang nyaman di semua layar, tampilan khusus, integrasi formulir/basis data/API, selesai dipasang di domain Anda, dan 100% kepemilikan kode.',
       en: 'Company Profile: your company profile website live in under a day, from Rp 1,500,000 / project.\n\nIncludes: responsive website, custom UI/UX, form/database/API integration, deployment on your domain, and 100% code ownership.',
     },
     actions: [

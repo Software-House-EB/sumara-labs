@@ -4,8 +4,8 @@
 // While `photo` is empty a placeholder is shown. Portrait photos (4:5) fit best.
 
 export const founders = [
-  { id: 'founder-1', photo: null, name: { id: 'Nama Founder 1', en: 'Founder Name 1' }, role: 'Co-Founder' },
-  { id: 'founder-2', photo: null, name: { id: 'Nama Founder 2', en: 'Founder Name 2' }, role: 'Co-Founder' },
+  { id: 'founder-1', photo: null, role: 'Co-Founder' },
+  { id: 'founder-2', photo: null, role: 'Co-Founder' },
 ];
 
 // Company phone numbers. Clicking one opens a WhatsApp chat with that number;

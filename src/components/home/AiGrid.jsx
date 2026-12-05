@@ -18,11 +18,11 @@ export default function AiGrid() {
     {
       ...prompt,
       key: 'prompts',
-      label: promptLabel[lang],
-      price: `Rp ${readyPrompts[0].price}`,
+      label: promptLabel[lang].replace(' Sosial', '\nSosial'),
+      price: readyPrompts[0] && `Rp ${readyPrompts[0].price}`,
       priceUnit,
-      note: text.promptNote,
-      noteClass: 'text-[#1649FF]',
+      note: readyPrompts.length ? text.promptNote : text.promptSoon,
+      noteClass: readyPrompts.length ? 'text-emerald-600' : 'text-zinc-400',
       to: serviceLinePath('ai'),
     },
     ...aiServices.map(({ id, label, ...service }) => ({

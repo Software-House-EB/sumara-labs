@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Plus } from 'lucide-react';
+import { Check, Plus, ShieldCheck } from 'lucide-react';
 import ArrowLink from '../ui/ArrowLink';
 import SaasGrid from '../ui/SaasGrid';
 import italicize from '../ui/italicize';
@@ -44,7 +44,7 @@ function PromptCard({ prompt, buyLabel, priceUnit }) {
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h4 className="text-base font-semibold leading-snug tracking-tight text-[#0f0f11]">{italicize(name, lang)}</h4>
-        <p lang="en" className={`mt-1 mb-3 line-clamp-2 text-xs leading-relaxed text-[#55555c] ${lang === 'id' ? 'italic' : ''}`}>{teaser}</p>
+        <p lang="en" className="mt-1 mb-3 line-clamp-2 text-xs leading-relaxed text-[#55555c]">{teaser}</p>
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-zinc-100 pt-3">
           <p className="text-lg font-bold tracking-tight text-[#0f0f11]">
             Rp {price}
@@ -115,7 +115,10 @@ export function OfferingsPanel({ content, priceNote }) {
           <ServiceCard key={item.id} item={item} />
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-zinc-500">{italicize(priceNote, lang)}</p>
+      <p className="mt-4 text-center text-xs text-zinc-500">
+        <ShieldCheck className="inline-block w-4 h-4 mr-1.5 align-text-bottom text-emerald-500" />
+        {italicize(priceNote, lang)}
+      </p>
     </>
   );
 }

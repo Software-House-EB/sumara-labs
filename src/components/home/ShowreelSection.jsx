@@ -1,28 +1,58 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import italicize from '../ui/italicize';
 
-// Our own showreel (16:9). The video has its own title cards in the top corners
-// and captions at the bottom centre, so the controls sit in the bottom corners.
+// Our own showreel (16:9, 60 fps). Source and render scripts live in the
+// sumara-showreel project (scene2/). The controls sit in the bottom corners.
 const SOURCES = [{ src: '/videos/showreel.mp4', type: 'video/mp4' }];
 
 export default function ShowreelSection() {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const { t, lang } = useLanguage();
 
+  // A pause chosen by the visitor wins over the automatic play on scroll
+  const pausedByUser = useRef(false);
+
   const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
+    const video = videoRef.current;
+    if (!video) return;
+    if (isPlaying) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
     }
+    pausedByUser.current = isPlaying;
+    setIsPlaying(!isPlaying);
   };
+
+  // Pause while the video is off screen or the tab is hidden, resume when it is back
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+    let inView = false;
+    const sync = () => {
+      if (pausedByUser.current) return;
+      const shouldPlay = inView && document.visibilityState === 'visible';
+      if (shouldPlay && video.paused) video.play().then(() => setIsPlaying(true)).catch(() => {});
+      if (!shouldPlay && !video.paused) {
+        video.pause();
+        setIsPlaying(false);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.25 });
+    observer.observe(video);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
 
   const toggleMute = (e) => {
     e.stopPropagation();
@@ -33,22 +63,22 @@ export default function ShowreelSection() {
   };
 
   return (
-    <section className="px-2 sm:px-4 md:px-8 xl:px-10 pb-10 lg:pb-16 bg-white">
-      <div className="mx-auto w-full max-w-[1440px]">
+    <section className="pb-10 lg:pb-16 bg-white">
+      {/* Slightly wider than the navbar and hero content */}
+      <div className="section-container">
         <div
           onClick={togglePlay}
-          className="relative z-10 flex w-full cursor-pointer justify-center overflow-hidden rounded-[10px] md:rounded-[16px] aspect-video bg-zinc-100 group"
+          className="relative z-10 -mx-2 sm:-mx-3 md:-mx-5 lg:-mx-6 xl:-mx-10 flex cursor-pointer justify-center overflow-hidden rounded-[10px] md:rounded-[16px] aspect-video bg-zinc-100 group"
         >
           {/* Looping showreel video */}
           <video
             ref={videoRef}
-            autoPlay
             loop
             muted={isMuted}
             playsInline
             preload="auto"
             poster="/videos/showreel-poster.jpg"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            className="absolute inset-0 h-full w-full object-cover"
           >
             {SOURCES.map((source) => (
               <source key={source.src} {...source} />
