@@ -43,12 +43,12 @@ function PromptCard({ prompt, buyLabel, priceUnit }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h4 className="text-base font-semibold leading-snug tracking-tight text-[#0f0f11]">{name}</h4>
-        <p className="mt-1 mb-3 line-clamp-2 text-xs leading-relaxed text-[#55555c]">{teaser}</p>
+        <h4 className="text-base font-semibold leading-snug tracking-tight text-[#0f0f11]">{italicize(name, lang)}</h4>
+        <p lang="en" className={`mt-1 mb-3 line-clamp-2 text-xs leading-relaxed text-[#55555c] ${lang === 'id' ? 'italic' : ''}`}>{teaser}</p>
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-zinc-100 pt-3">
           <p className="text-lg font-bold tracking-tight text-[#0f0f11]">
             Rp {price}
-            <span className="ml-1 text-xs font-medium text-zinc-500">{priceUnit}</span>
+            <span className="ml-1 text-xs font-medium text-zinc-500">{italicize(priceUnit, lang)}</span>
           </p>
           <ArrowLink {...target} size="sm">{buyLabel}</ArrowLink>
         </div>
@@ -83,7 +83,7 @@ function ServiceCard({ item }) {
         ))}
       </ul>
       <div className="flex items-center justify-between gap-4 border-t border-zinc-100 pt-4 lg:flex-col lg:items-end lg:gap-2 lg:border-0 lg:pt-0">
-        <p className="text-xl font-bold tracking-tight text-[#0f0f11]">{price}</p>
+        <p className="text-xl font-bold tracking-tight text-[#0f0f11]">{italicize(price, lang)}</p>
         <ArrowLink to={contactPath(title)} variant="secondary" size="sm">{cta}</ArrowLink>
       </div>
     </div>
@@ -91,11 +91,12 @@ function ServiceCard({ item }) {
 }
 
 export function OfferingsPanel({ content, priceNote }) {
+  const { lang } = useLanguage();
   return (
     <>
       <PanelHeader heading={content.heading} subtitle={content.subtitle} />
 
-      <h3 className="mb-4 text-lg font-semibold tracking-tight text-[#0f0f11]">{content.promptsHeading}</h3>
+      <h3 className="mb-4 text-lg font-semibold tracking-tight text-[#0f0f11]">{italicize(content.promptsHeading, lang)}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         {readyPrompts.map((prompt) => (
           <PromptCard key={prompt.id} prompt={prompt} buyLabel={content.buyLabel} priceUnit={content.priceUnit} />
@@ -104,7 +105,7 @@ export function OfferingsPanel({ content, priceNote }) {
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-100 text-zinc-500">
             <Plus className="h-5 w-5" />
           </span>
-          <p className="mt-3 text-base font-semibold tracking-tight text-[#0f0f11]">{content.moreLabel}</p>
+          <p className="mt-3 text-base font-semibold tracking-tight text-[#0f0f11]">{italicize(content.moreLabel, lang)}</p>
           <p className="mt-1 text-xs text-zinc-500">{content.moreNote}</p>
         </div>
       </div>
@@ -114,7 +115,7 @@ export function OfferingsPanel({ content, priceNote }) {
           <ServiceCard key={item.id} item={item} />
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-zinc-500">{priceNote}</p>
+      <p className="mt-4 text-center text-xs text-zinc-500">{italicize(priceNote, lang)}</p>
     </>
   );
 }

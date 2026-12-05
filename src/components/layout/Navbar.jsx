@@ -3,8 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import logoDark from '../../assets/images/main-logo.png';
-import logoWhite from '../../assets/images/white-logo.png';
 import ArrowLink from '../ui/ArrowLink';
+import { phones } from '../../data/company';
 import { serviceLines, serviceLinePath } from '../../data/serviceLines';
 import { useLanguage } from '../../context/LanguageContext';
 import italicize from '../ui/italicize';
@@ -59,9 +59,6 @@ export default function Navbar({ onVisibleChange }) {
   useEffect(() => {
     if (onVisibleChange) onVisibleChange(navVisible);
   }, [navVisible, onVisibleChange]);
-
-  const isContactPage = location.pathname === '/contact';
-  const isDarkHeader = isContactPage && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -122,7 +119,7 @@ export default function Navbar({ onVisibleChange }) {
           {/* Shakuro-Style Brand Logo */}
           <Link to="/" className="flex items-center gap-2 group py-1">
             <img
-              src={isDarkHeader ? logoWhite : logoDark}
+              src={logoDark}
               alt="Sumara Labs"
               className="h-6 sm:h-7 md:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
@@ -134,7 +131,7 @@ export default function Navbar({ onVisibleChange }) {
             <div
               role="group"
               aria-label={lang === 'en' ? 'Language' : 'Bahasa'}
-              className={`lang-switch ${isDarkHeader ? 'lang-switch--dark' : ''}`}
+              className="lang-switch"
             >
               <button
                 type="button"
@@ -159,8 +156,8 @@ export default function Navbar({ onVisibleChange }) {
             </div>
 
             {/* "Get in touch" button */}
-            <ArrowLink to="/contact" size="sm" onDark={isDarkHeader} className="hidden sm:inline-flex">
-              {t.nav.getInTouch}
+            <ArrowLink to="/contact" size="sm" className="hidden sm:inline-flex">
+              {italicize(t.nav.getInTouch, lang)}
             </ArrowLink>
 
             {/* Menu toggle: neutral button, two lines morph into an X */}
@@ -169,7 +166,7 @@ export default function Navbar({ onVisibleChange }) {
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? (lang === 'en' ? 'Close menu' : 'Tutup menu') : (lang === 'en' ? 'Open menu' : 'Buka menu')}
               aria-expanded={menuOpen}
-              className={`ui-btn ui-btn--neutral ui-btn--sm menu-toggle ${isDarkHeader ? 'ui-btn--dark' : ''}`}
+              className="ui-btn ui-btn--neutral ui-btn--sm menu-toggle"
             >
               <span className="menu-toggle__bars" aria-hidden="true">
                 <span />
@@ -236,7 +233,7 @@ export default function Navbar({ onVisibleChange }) {
                     }}
                     className="text-xs font-mono text-zinc-400 uppercase tracking-wider"
                   >
-                    {t.nav.menu}
+                    {italicize(t.nav.menu, lang)}
                   </motion.p>
 
                   {/* Primary Large Links (Home, Works, Services) */}
@@ -258,7 +255,7 @@ export default function Navbar({ onVisibleChange }) {
                           onClick={() => setMenuOpen(false)}
                           className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0f0f11] hover:text-zinc-500 transition-colors inline-block"
                         >
-                          {item.label}
+                          {italicize(item.label, lang)}
                         </Link>
                         {item.path === '/service' && (
                           <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3.5">
@@ -289,7 +286,7 @@ export default function Navbar({ onVisibleChange }) {
                     className="pt-2"
                   >
                     <ArrowLink to="/contact" size="lg" onClick={() => setMenuOpen(false)}>
-                      {t.nav.getInTouch}
+                      {italicize(t.nav.getInTouch, lang)}
                     </ArrowLink>
                   </motion.div>
                 </motion.div>
@@ -302,9 +299,11 @@ export default function Navbar({ onVisibleChange }) {
                   >
                     sumaralabs@gmail.com
                   </a>
-                  <div className="flex items-center justify-between text-zinc-400 pt-1">
-                    <span>{lang === 'en' ? 'Prague' : 'Praha'} • Tangerang</span>
-                    <span>+420 603 410 127</span>
+                  <div className="flex flex-col gap-1 text-zinc-400 pt-1">
+                    <span>Alam Sutera • Tangerang</span>
+                    {phones.map(({ display, whatsapp }) => (
+                      <a key={whatsapp} href={whatsapp} target="_blank" rel="noopener noreferrer" className="block w-fit hover:text-[#1649FF]">{display}</a>
+                    ))}
                   </div>
                 </div>
               </div>

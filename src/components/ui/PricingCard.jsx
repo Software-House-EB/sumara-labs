@@ -58,8 +58,8 @@ export default function PricingCard({
 
           <div className={`flex flex-wrap items-end gap-x-2 ${compact ? 'mt-4' : 'mt-6'}`}>
             {currency && <span className="self-start mt-1 text-sm font-semibold text-zinc-400">{currency}</span>}
-            <span className="text-4xl xl:text-[44px] font-bold tracking-tight leading-none">{price}</span>
-            <span className="text-sm mb-1 text-zinc-500">{unit}</span>
+            <span className="text-4xl xl:text-[44px] font-bold tracking-tight leading-none">{italicize(price, lang)}</span>
+            <span className="text-sm mb-1 text-zinc-500">{italicize(unit, lang)}</span>
           </div>
 
           <div className={compact ? 'mt-4' : 'mt-6'}>
@@ -78,7 +78,7 @@ export default function PricingCard({
           {note && (
             <p className="mt-3 text-center text-xs leading-relaxed text-zinc-500">
               <ShieldCheck className="inline-block w-4 h-4 mr-1.5 align-text-bottom text-emerald-500" />
-              {note}
+              {italicize(note, lang)}
             </p>
           )}
         </div>
@@ -86,7 +86,7 @@ export default function PricingCard({
         <div className={`border-t border-zinc-100 ${compact ? 'mt-4 pt-4' : 'mt-7 pt-6'}`}>
           {featuresLabel && (
             <p className={`${compact ? 'mb-3' : 'mb-4'} text-[11px] font-semibold uppercase tracking-widest text-zinc-400`}>
-              {featuresLabel}
+              {italicize(featuresLabel, lang)}
             </p>
           )}
           <ul className={`grid grid-cols-1 ${compact ? 'gap-2' : 'gap-3'}`}>

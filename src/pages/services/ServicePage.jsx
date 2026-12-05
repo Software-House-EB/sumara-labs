@@ -47,7 +47,7 @@ export default function ServicePage() {
         {/* Header */}
         <div className="max-w-[1000px] mb-12 sm:mb-16 space-y-4">
           <p className="text-sm sm:text-base text-[#8e8e93] font-semibold">
-            {sp.eyebrow}
+            {italicize(sp.eyebrow, lang)}
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#0f0f11] leading-[1.12]">
             {italicize(sp.heading, lang)}
@@ -131,7 +131,7 @@ export default function ServicePage() {
         {/* FAQs */}
         <div className="max-w-3xl mx-auto space-y-6">
           <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#0f0f11] text-center mb-10">
-            {sp.faqHeading}
+            {italicize(sp.faqHeading, lang)}
           </h2>
           <div className="divide-y divide-zinc-200">
             {sp.faqs.map((faq, idx) => {
@@ -142,12 +142,12 @@ export default function ServicePage() {
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     className="w-full text-left flex items-center justify-between gap-4 font-medium text-lg text-[#0f0f11]"
                   >
-                    <span>{faq.q}</span>
+                    <span>{italicize(faq.q, lang)}</span>
                     <span className="text-zinc-400">{isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}</span>
                   </button>
                   {isOpen && (
                     <p className="pt-3 text-sm sm:text-base text-[#55555c] leading-relaxed">
-                      {faq.a}
+                      {italicize(faq.a, lang)}
                     </p>
                   )}
                 </div>

@@ -121,7 +121,7 @@ export default function HeroChat() {
       >
         {/* Welcome */}
         <div className="max-w-[88%] rounded-[10px] rounded-tl-md bg-zinc-100 px-4 py-3 text-sm text-[#0f0f11] leading-relaxed">
-          {welcome[lang] || welcome.id}
+          {italicize(welcome[lang] || welcome.id, lang)}
         </div>
 
         {isEmpty && (
@@ -133,7 +133,7 @@ export default function HeroChat() {
                 onClick={() => send(s)}
                 className="rounded-[6px] border border-zinc-200 bg-white px-3.5 py-2 text-xs sm:text-[13px] text-zinc-700 hover:border-zinc-400 hover:text-[#0f0f11] transition-colors text-left"
               >
-                {s}
+                {italicize(s, lang)}
               </button>
             ))}
           </div>

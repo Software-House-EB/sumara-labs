@@ -10,10 +10,12 @@
 //
 // To add a new topic: copy an intent, change the id/keywords/answer. Done.
 
+import { phones, whatsappUrl } from './company';
+
 export const CONTACT = {
   email: 'sumaralabs@gmail.com',
-  whatsapp: 'https://wa.me/420603410127',
-  phoneDisplay: '+420 603 410 127',
+  whatsapp: whatsappUrl,
+  phoneDisplay: phones.map((p) => p.display).join(' / '),
 };
 
 const contactActions = [
@@ -223,8 +225,8 @@ export const intents = [
     id: 'location',
     keywords: ['lokasi', 'kantor', 'alamat', 'dimana', 'di mana', 'where', 'office', 'location', 'address', 'prague', 'praha', 'jakarta', 'tangerang', 'alam sutera', 'indonesia', 'ceko', 'czech'],
     answer: {
-      id: 'Kami punya dua pusat: Praha (Eropa Tengah) untuk koordinasi enterprise & mitra Eropa, dan Alam Sutera, Tangerang sebagai basis produksi Asia Tenggara. Kami melayani klien secara remote di seluruh dunia.',
-      en: 'We have two hubs: Prague (Central Europe) for enterprise coordination & European partners, and Alam Sutera, Tangerang as our Southeast Asia production base. We work with clients remotely worldwide.',
+      id: 'Kantor kami berada di Alam Sutera, Tangerang. Kami juga melayani klien secara remote di seluruh dunia.',
+      en: 'Our office is in Alam Sutera, Tangerang. We also work with clients remotely worldwide.',
     },
     actions: [{ label: { id: 'Info kontak', en: 'Contact info' }, to: '/contact' }],
   },

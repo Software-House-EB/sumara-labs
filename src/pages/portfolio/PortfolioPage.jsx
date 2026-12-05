@@ -5,6 +5,7 @@ import { SearchBar } from '../../components/services/ServiceSearch';
 import SampleWorkCard from '../../components/portfolio/SampleWorkCard';
 import { projects, sampleWorks } from '../../data/sampleWorks';
 import { useLanguage } from '../../context/LanguageContext';
+import italicize from '../../components/ui/italicize';
 
 export default function PortfolioPage() {
   const { t, lang } = useLanguage();
@@ -27,10 +28,10 @@ export default function PortfolioPage() {
         {/* Header */}
         <div className="max-w-[1100px] mb-10 sm:mb-14">
           <p className="text-sm sm:text-base text-[#8e8e93] font-semibold mb-5 sm:mb-6">
-            {pp.eyebrow}
+            {italicize(pp.eyebrow, lang)}
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#0f0f11] leading-[1.12]">
-            {hasProjects ? pp.projectsHeading : pp.heading}
+            {italicize(hasProjects ? pp.projectsHeading : pp.heading, lang)}
           </h1>
         </div>
 
@@ -38,7 +39,7 @@ export default function PortfolioPage() {
 
         {results.length === 0 && (
           <p aria-live="polite" className="mb-12 sm:mb-16 rounded-xl bg-[#f3f4f6] px-6 py-14 text-center text-[#55555c]">
-            {pp.searchEmpty}
+            {italicize(pp.searchEmpty, lang)}
           </p>
         )}
 
@@ -51,21 +52,21 @@ export default function PortfolioPage() {
 
         {/* CTA Row */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 mb-20 sm:mb-28">
-          <ArrowLink to="/contact">{pp.ctaPrimary}</ArrowLink>
-          <ArrowLink to="/service" variant="secondary" icon={ArrowUpRight}>{pp.ctaSecondary}</ArrowLink>
+          <ArrowLink to="/contact">{italicize(pp.ctaPrimary, lang)}</ArrowLink>
+          <ArrowLink to="/service" variant="secondary" icon={ArrowUpRight}>{italicize(pp.ctaSecondary, lang)}</ArrowLink>
         </div>
 
         {/* Bottom Banner */}
         <div className="p-10 sm:p-16 rounded-[14px] bg-[#0c0d10] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-2xl sm:text-4xl font-medium tracking-tight text-white">
-              {pp.bannerTitle}
+              {italicize(pp.bannerTitle, lang)}
             </h3>
             <p className="text-sm sm:text-base text-zinc-400">
-              {pp.bannerSubtitle}
+              {italicize(pp.bannerSubtitle, lang)}
             </p>
           </div>
-          <ArrowLink to="/contact" size="lg" onDark className="shrink-0">{pp.bannerCta}</ArrowLink>
+          <ArrowLink to="/contact" size="lg" onDark className="shrink-0">{italicize(pp.bannerCta, lang)}</ArrowLink>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import italicize from '../ui/italicize';
 
 const bar = 'rounded-full';
 
@@ -100,11 +101,11 @@ export default function SampleWorkCard({ work, ctaLabel, visitLabel }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-400">{category}</p>
-        <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#0f0f11]">{title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#55555c]">{work.desc[lang]}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-400">{italicize(category, lang)}</p>
+        <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#0f0f11]">{italicize(title, lang)}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-[#55555c]">{italicize(work.desc[lang], lang)}</p>
         <span className="mt-auto inline-flex items-center pt-5 text-sm font-semibold text-[#0f0f11] group-hover:text-[#1649FF]">
-          {work.url ? visitLabel : ctaLabel}
+          {italicize(work.url ? visitLabel : ctaLabel, lang)}
           <ArrowUpRight className="ml-1 h-4 w-4" />
         </span>
       </div>

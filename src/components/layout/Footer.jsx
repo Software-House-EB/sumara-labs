@@ -5,7 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import ArrowLink from '../ui/ArrowLink';
 import { serviceLines, serviceLinePath } from '../../data/serviceLines';
 import italicize from '../ui/italicize';
-import { socials } from '../../data/company';
+import { socials, phones } from '../../data/company';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -18,22 +18,22 @@ export default function Footer() {
         <div className="pb-16 sm:pb-20 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start justify-between">
           <div className="lg:col-span-8 space-y-6">
             <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-medium tracking-tight text-white leading-[1.05]">
-              {t.footer.headingLine1} <br />
-              <span className="text-zinc-400">{t.footer.headingLine2}</span>
+              {italicize(t.footer.headingLine1, lang)} <br />
+              <span className="text-zinc-400">{italicize(t.footer.headingLine2, lang)}</span>
             </h2>
 
             <div className="pt-2 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <ArrowLink to="/contact" size="lg" onDark>{t.footer.startProject}</ArrowLink>
+              <ArrowLink to="/contact" size="lg" onDark>{italicize(t.footer.startProject, lang)}</ArrowLink>
               <ArrowLink href="mailto:sumaralabs@gmail.com" variant="neutral" size="lg" onDark>sumaralabs@gmail.com</ArrowLink>
             </div>
           </div>
         </div>
 
-        {/* 3-Column Navigation Sitemap */}
+        {/* Navigation sitemap */}
         <div className="py-16 sm:py-20 border-b border-white/10 grid grid-cols-2 md:grid-cols-3 gap-10 lg:gap-12 text-sm">
           {/* Col 1: Service lines */}
           <div className="space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400">{t.footer.companyLinks.services}</h4>
+            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400">{italicize(t.footer.companyLinks.services, lang)}</h4>
             <ul className="space-y-2.5 text-zinc-400">
               {serviceLines[lang].lines.map((line) => (
                 <li key={line.id}><Link to={serviceLinePath(line.id)} className="hover:text-white transition-colors">{italicize(line.title, lang)}</Link></li>
@@ -41,28 +41,25 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 2: Industries */}
+          {/* Col 2: Navigation */}
           <div className="space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400">{t.footer.colIndustries}</h4>
+            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400">{italicize(t.footer.colCompany, lang)}</h4>
             <ul className="space-y-2.5 text-zinc-400">
-              {t.footer.industryLinks.map((label) => (
-                <li key={label}><Link to="/portfolio" className="hover:text-white transition-colors">{label}</Link></li>
-              ))}
+              <li><Link to="/" className="hover:text-white transition-colors">{italicize(t.nav.home, lang)}</Link></li>
+              <li><Link to="/service" className="hover:text-white transition-colors">{italicize(t.footer.companyLinks.services, lang)}</Link></li>
+              <li><Link to="/portfolio" className="hover:text-white transition-colors">{italicize(t.footer.companyLinks.works, lang)}</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">{italicize(t.footer.companyLinks.contact, lang)}</Link></li>
             </ul>
           </div>
 
-          {/* Col 3: Company & Locations */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400">{t.footer.colCompany}</h4>
-            <ul className="space-y-2.5 text-zinc-400">
-              <li><Link to="/" className="hover:text-white transition-colors">{t.nav.home}</Link></li>
-              <li><Link to="/service" className="hover:text-white transition-colors">{t.footer.companyLinks.services}</Link></li>
-              <li><Link to="/portfolio" className="hover:text-white transition-colors">{t.footer.companyLinks.works}</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition-colors">{t.footer.companyLinks.contact}</Link></li>
-            </ul>
-            <div className="pt-3 text-xs text-zinc-400 space-y-1">
-              <p className="text-white font-medium">{lang === 'en' ? 'Prague' : 'Praha'} • Tangerang</p>
-              <p>+420 603 410 127</p>
+          {/* Col 3: Address & phone numbers */}
+          <div className="col-span-2 md:col-span-1 md:justify-self-end space-y-4">
+            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400">{lang === 'en' ? 'Contact' : 'Kontak'}</h4>
+            <div className="space-y-2.5 text-zinc-400">
+              <p className="text-white font-medium">Alam Sutera • Tangerang</p>
+              {phones.map(({ display, whatsapp }) => (
+                <a key={whatsapp} href={whatsapp} target="_blank" rel="noopener noreferrer" className="block w-fit hover:text-white transition-colors">{display}</a>
+              ))}
             </div>
           </div>
         </div>
@@ -71,7 +68,7 @@ export default function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-zinc-400">
           <div className="flex items-center gap-6">
             <img src={whiteLogo} alt="Sumara Labs" className="h-6 sm:h-10 w-auto object-contain opacity-90" />
-            <p>© {year} Sumara Labs Limited. {t.footer.rights}</p>
+            <p>© {year} Sumara Labs Limited. {italicize(t.footer.rights, lang)}</p>
           </div>
 
           {/* Social Links */}

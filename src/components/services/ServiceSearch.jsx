@@ -95,9 +95,9 @@ export function SearchResults({ query }) {
   if (results.length === 0) {
     return (
       <div className="rounded-xl bg-[#f3f4f6] px-6 py-14 text-center">
-        <p className="text-[#55555c]">{s.empty}</p>
+        <p className="text-[#55555c]">{italicize(s.empty, lang)}</p>
         <Link to="/contact" className="mt-4 inline-flex items-center text-sm font-semibold text-[#1649FF]">
-          {s.contact}
+          {italicize(s.contact, lang)}
           <ArrowUpRight className="ml-1 h-4 w-4" />
         </Link>
       </div>
@@ -127,7 +127,7 @@ export function SearchResults({ query }) {
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-zinc-400 group-hover:text-[#1649FF]" />
                 </span>
                 <span className="mt-1 text-sm leading-relaxed text-[#55555c]">{italicize(desc, lang)}</span>
-                {price && <span className="mt-auto pt-3 text-sm font-bold text-[#111827]">{price}</span>}
+                {price && <span className="mt-auto pt-3 text-sm font-bold text-[#111827]">{italicize(price, lang)}</span>}
               </Link>
             </li>
           );

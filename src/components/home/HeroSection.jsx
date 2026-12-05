@@ -18,8 +18,8 @@ export default function HeroSection() {
           {/* Left: headline + CTAs */}
           <div className="space-y-6 sm:space-y-8">
             <h1 className="text-4xl sm:text-5xl md:text-[56px] lg:text-[40px] xl:text-[52px] 2xl:text-[60px] font-medium tracking-tight-2 lg:tracking-tight-3 text-[#0f0f11] leading-[1.05]">
-              <span className="sm:block sm:whitespace-nowrap">{t.hero.titleLine1} </span>
-              <span className="sm:block sm:whitespace-nowrap">{t.hero.titleLine2}</span>
+              <span className="sm:block sm:whitespace-nowrap">{italicize(t.hero.titleLine1, lang)} </span>
+              <span className="sm:block sm:whitespace-nowrap">{italicize(t.hero.titleLine2, lang)}</span>
             </h1>
 
             <p className="text-lg sm:text-xl lg:text-[20px] xl:text-[22px] text-[#55555c] max-w-[620px] leading-relaxed">

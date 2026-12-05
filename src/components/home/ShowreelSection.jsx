@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import italicize from '../ui/italicize';
 
 // Our own showreel (16:9). The video has its own title cards in the top corners
 // and captions at the bottom centre, so the controls sit in the bottom corners.
@@ -58,7 +59,7 @@ export default function ShowreelSection() {
           {/* Label & sound control */}
           <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between z-20 pointer-events-none">
             <span className="hidden lg:inline-block px-4 py-1.5 rounded-md text-xs font-mono font-medium text-white bg-black/40 backdrop-blur-md border border-white/10">
-              {t.showreel.badge}
+              {italicize(t.showreel.badge, lang)}
             </span>
 
             <button

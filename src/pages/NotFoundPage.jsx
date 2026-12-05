@@ -1,9 +1,10 @@
 import React from 'react';
 import ArrowLink from '../components/ui/ArrowLink';
 import { useLanguage } from '../context/LanguageContext';
+import italicize from '../components/ui/italicize';
 
 export default function NotFoundPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const nf = t.notFound;
 
   return (
@@ -12,20 +13,20 @@ export default function NotFoundPage() {
 
       <div className="relative z-10 max-w-lg mx-auto space-y-6">
         <span className="text-xs font-mono uppercase tracking-widest text-primary-400 font-bold">
-          {nf.badge}
+          {italicize(nf.badge, lang)}
         </span>
         <h1 className="text-7xl sm:text-9xl font-black font-display text-white tracking-tighter">
           404
         </h1>
         <h2 className="text-2xl font-bold text-white font-display">
-          {nf.title}
+          {italicize(nf.title, lang)}
         </h2>
         <p className="text-sm text-zinc-400 leading-relaxed">
-          {nf.desc}
+          {italicize(nf.desc, lang)}
         </p>
 
         <div className="pt-4 flex items-center justify-center gap-4">
-          <ArrowLink to="/" onDark>{nf.cta}</ArrowLink>
+          <ArrowLink to="/" onDark>{italicize(nf.cta, lang)}</ArrowLink>
         </div>
       </div>
     </div>

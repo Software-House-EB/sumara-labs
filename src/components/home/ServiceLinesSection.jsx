@@ -14,7 +14,7 @@ export default function ServiceLinesSection() {
       <div className="section-container">
         <div className="mb-10 sm:mb-14 flex flex-col items-center text-center max-w-[900px] mx-auto gap-4">
           <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-medium tracking-tight text-[#0f0f11] leading-[1.12]">
-            {sl.heading}
+            {italicize(sl.heading, lang)}
           </h2>
           <p className="text-base sm:text-lg lg:text-[20px] text-[#55555c] leading-relaxed">
             {italicize(sl.subtitle, lang)}

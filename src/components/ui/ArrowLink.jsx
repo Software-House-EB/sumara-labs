@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import italicize from './italicize';
 
 /**
  * Site-wide button: rounded rectangle, label + arrow.
@@ -30,6 +32,7 @@ export default function ArrowLink({
   className = '',
   ...rest
 }) {
+  const { lang } = useLanguage();
   const cls = [
     'ui-btn',
     `ui-btn--${variant}`,
@@ -43,7 +46,7 @@ export default function ArrowLink({
 
   const content = (
     <>
-      <span>{children}</span>
+      <span>{italicize(children, lang)}</span>
       {Icon ? <Icon strokeWidth={2} aria-hidden="true" /> : arrow && <ArrowRight strokeWidth={2} aria-hidden="true" />}
     </>
   );

@@ -3,10 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import ArrowLink from '../ui/ArrowLink';
 import { useLanguage } from '../../context/LanguageContext';
+import italicize from '../ui/italicize';
 
 export default function ProcessSection() {
   const [openStep, setOpenStep] = useState(-1);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section id="process" className="py-10 lg:py-16 bg-white relative">
@@ -17,14 +18,14 @@ export default function ProcessSection() {
               ======================================================== */}
           <div className="md:col-span-5 space-y-6">
             <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-medium tracking-tight text-[#0f0f11] leading-[1.12]">
-              {t.process.heading}
+              {italicize(t.process.heading, lang)}
             </h2>
             <p className="text-base sm:text-lg text-[#55555c] leading-relaxed">
-              {t.process.subtitle}
+              {italicize(t.process.subtitle, lang)}
             </p>
 
             <div className="pt-2">
-              <ArrowLink to="/contact">{t.process.cta}</ArrowLink>
+              <ArrowLink to="/contact">{italicize(t.process.cta, lang)}</ArrowLink>
             </div>
           </div>
 
@@ -49,7 +50,7 @@ export default function ProcessSection() {
                         {step.number}
                       </span>
                       <h3 className="text-xl sm:text-2xl font-medium text-[#0f0f11] group-hover:text-[#1649FF] transition-colors leading-tight">
-                        {step.title}
+                        {italicize(step.title, lang)}
                       </h3>
                     </div>
 
@@ -68,7 +69,7 @@ export default function ProcessSection() {
                         className="overflow-hidden"
                       >
                         <div className="pt-4 pl-8 sm:pl-12 text-sm sm:text-base text-[#55555c] leading-relaxed">
-                          {step.desc}
+                          {italicize(step.desc, lang)}
                         </div>
                       </motion.div>
                     )}

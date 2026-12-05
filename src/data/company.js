@@ -8,6 +8,14 @@ export const founders = [
   { id: 'founder-2', photo: null, name: { id: 'Nama Founder 2', en: 'Founder Name 2' }, role: 'Co-Founder' },
 ];
 
+// Company phone numbers. Clicking one opens a WhatsApp chat with that number;
+// the first is also used for the general WhatsApp buttons.
+export const phones = [
+  { display: '+62 821-2277-2286', whatsapp: 'https://wa.me/6282122772286' },
+  { display: '+62 811-201-689', whatsapp: 'https://wa.me/62811201689' },
+];
+export const whatsappUrl = phones[0].whatsapp;
+
 // Office location block on the home page.
 // PLACEHOLDERS: replace with the real details. Set `mapQuery` to the full address
 // or the Google Maps business name to show the map; while empty a box is shown.
@@ -18,7 +26,6 @@ export const office = {
     en: ['Alam Sutera', 'Tangerang, Banten, Indonesia'],
   },
   hours: { id: '24 jam', en: '24 hours' },
-  phone: '+62 8xx-xxxx-xxxx',
   website: 'sumaralabs.com',
   mapQuery: 'Alam Sutera, Tangerang, Banten, Indonesia',
 };

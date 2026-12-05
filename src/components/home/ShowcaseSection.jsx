@@ -12,11 +12,12 @@ import { useLanguage } from '../../context/LanguageContext';
 import italicize from '../ui/italicize';
 
 function BlockHeader({ heading, to, linkText }) {
+  const { lang } = useLanguage();
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#0f0f11] leading-tight">{heading}</h2>
+      <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#0f0f11] leading-tight">{italicize(heading, lang)}</h2>
       <Link to={to} className="inline-flex items-center text-sm font-semibold text-[#0f0f11] hover:text-[#1649FF] transition-colors">
-        {linkText}
+        {italicize(linkText, lang)}
         <ArrowUpRight className="w-4 h-4 ml-1" />
       </Link>
     </div>
@@ -84,7 +85,7 @@ function WebSlider({ text }) {
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-3 text-zinc-400">
                 <ImageIcon className="h-10 w-10" />
-                <span className="text-sm">{text.webStatus}</span>
+                <span className="text-sm">{italicize(text.webStatus, lang)}</span>
               </div>
             )}
           </div>
