@@ -1,11 +1,11 @@
 import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import MainLayout from '../components/layout/MainLayout';
+import ErrorPage from '../pages/ErrorPage';
 
 const HomePage = lazy(() => import('../pages/home/HomePage'));
 const ServicePage = lazy(() => import('../pages/services/ServicePage'));
 const PortfolioPage = lazy(() => import('../pages/portfolio/PortfolioPage'));
-const AboutUsPage = lazy(() => import('../pages/aboutus/AboutUsPage'));
 const ContactPage = lazy(() => import('../pages/contact/ContactPage'));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
 
@@ -28,6 +28,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -59,11 +60,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'about',
-        element: withSuspense(AboutUsPage),
+        element: <Navigate to="/" replace />,
       },
       {
         path: 'aboutus',
-        element: withSuspense(AboutUsPage),
+        element: <Navigate to="/" replace />,
       },
       {
         path: 'contact',

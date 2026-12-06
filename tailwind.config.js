@@ -2,6 +2,8 @@
 export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   darkMode: 'class',
+  // ArrowLink builds these class names dynamically, so Tailwind can't see them
+  safelist: [{ pattern: /^ui-btn/ }],
   theme: {
     extend: {
       colors: {
