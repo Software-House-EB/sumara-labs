@@ -128,7 +128,7 @@ export default function ShowcaseSection() {
               cornerIcon={FlameIcon}
               title={ib.title}
               description={ib.desc}
-              price="1.500.000"
+              price="500.000"
               unit={ib.unit}
               ctaTo="/contact?package=Company%20Profile"
               ctaLabel={ib.cta}

@@ -8,14 +8,14 @@ import { Globe, LayoutGrid, Bot, ShoppingBag, Megaphone, Receipt, MailOpen, Pack
 
 export const serviceLinePath = (id) => (id === 'web' ? '/service' : `/service?category=${id}`);
 
-// `price` is the monthly price in Rupiah. These are EXAMPLE figures: set the real
-// ones before publishing. Remove `price` to hide it for an app.
+// `price` is the monthly price in Rupiah.
+// Remove `price` to hide it for an app.
 export const saasApps = [
   { icon: ShoppingBag, ink: '#714B67', accent: '#FBBF24', name: { id: 'Web Pemesanan', en: 'Ordering' }, price: '149.000', ready: true },
   { icon: Megaphone, ink: '#C2410C', accent: '#FDBA74', name: { id: 'Web Iklan', en: 'Ads & Promo' }, price: '99.000', ready: true },
-  { icon: Receipt, ink: '#0369A1', accent: '#38BDF8', name: { id: 'Kasir & Invoice', en: 'Point of Sale' }, price: '129.000', ready: true },
+  { icon: Receipt, ink: '#0369A1', accent: '#38BDF8', name: { id: 'Kasir & Invoice', en: 'Point of Sale' }, price: '99.000', ready: true },
   { icon: MailOpen, ink: '#BE185D', accent: '#F9A8D4', name: { id: 'Undangan Digital', en: 'Invitations' }, price: '99.000', ready: true },
-  { icon: Package, ink: '#92400E', accent: '#FCD34D', name: { id: 'Inventori', en: 'Inventory' }, price: '149.000', ready: true },
+  { icon: Package, ink: '#92400E', accent: '#FCD34D', name: { id: 'Inventori', en: 'Inventory' }, price: '59.000', ready: true },
 ];
 
 export const serviceLines = {
@@ -33,6 +33,9 @@ export const serviceLines = {
         desc: 'Website yang bikin usaha Anda terlihat profesional dan meyakinkan, dari company profile sampai aplikasi sesuai ide Anda.',
         tags: ['Company profile', 'Aplikasi bisnis', 'Custom app'],
         linkText: 'Info paket & harga',
+        headline: 'Buat company profile dan web custom',
+        priceLabel: 'Mulai dari',
+        price: 'Rp 500rb',
       },
       {
         id: 'saas',
@@ -42,6 +45,10 @@ export const serviceLines = {
         desc: 'Pesanan, kasir, sampai promosi jadi lebih rapi dengan aplikasi yang sudah siap dipakai.',
         tags: ['Pemesanan', 'Iklan', 'Kasir'],
         linkText: 'Cari aplikasi yang cocok',
+        headline: 'Manfaatkan katalog aplikasi siap pakai sesuai kebutuhan bisnis',
+        priceLabel: 'Mulai dari',
+        price: 'Rp 59rb',
+        priceUnit: '/bln',
       },
       {
         id: 'ai',
@@ -51,6 +58,9 @@ export const serviceLines = {
         desc: 'Balas chat, rekap data, sampai ide konten sosial media, dibantu AI dan automation.',
         tags: ['Prompt', 'Automation'],
         linkText: 'Lihat apa yang bisa otomatis',
+        headline: 'Automate pekerjaan repetitif Anda',
+        priceLabel: 'Harga',
+        price: 'Sesuai kebutuhan',
       },
     ],
     saas: {
@@ -64,7 +74,7 @@ export const serviceLines = {
     },
     ai: {
       heading: 'AI & Automation',
-      subtitle: 'Prompt siap pakai yang bisa langsung dibeli, plus automation untuk bisnis Anda.',
+      subtitle: 'Automation untuk bisnis Anda. Prompt siap pakai segera hadir.',
       featuresLabel: 'Yang Anda dapatkan',
       promptsHeading: 'Prompt Konten Sosial Media',
       buyLabel: 'Beli',
@@ -83,7 +93,7 @@ export const serviceLines = {
             'Automation WhatsApp & chat',
             'Sinkronisasi data ke spreadsheet atau database',
             'Laporan & notifikasi otomatis',
-            'Setup automation & integrasi API',
+            'Setup automation sesuai kebutuhan',
           ],
         },
       ],
@@ -104,6 +114,9 @@ export const serviceLines = {
         desc: 'A website that makes your business look professional and convincing, from a company profile to an app built around your idea.',
         tags: ['Company profile', 'Business apps', 'Custom app'],
         linkText: 'Packages & pricing info',
+        headline: 'Build a company profile or a custom website',
+        priceLabel: 'From',
+        price: 'Rp 500K',
       },
       {
         id: 'saas',
@@ -113,6 +126,10 @@ export const serviceLines = {
         desc: 'Orders, checkout, and promotions get tidier with apps that are ready to use.',
         tags: ['Ordering', 'Ads', 'POS'],
         linkText: 'Find your app',
+        headline: 'Pick from a catalog of ready to use apps that fit your business',
+        priceLabel: 'From',
+        price: 'Rp 59K',
+        priceUnit: '/mo',
       },
       {
         id: 'ai',
@@ -122,6 +139,9 @@ export const serviceLines = {
         desc: 'Chat replies, data recaps, and social media content ideas, helped by AI and automation.',
         tags: ['Prompts', 'Automation'],
         linkText: 'See what can be automated',
+        headline: 'Automate your repetitive work',
+        priceLabel: 'Price',
+        price: 'Based on your needs',
       },
     ],
     saas: {
@@ -135,7 +155,7 @@ export const serviceLines = {
     },
     ai: {
       heading: 'AI & Automation',
-      subtitle: 'Ready made prompts you can buy right away, plus automation for your business.',
+      subtitle: 'Automation for your business. Ready made prompts coming soon.',
       featuresLabel: 'What you get',
       promptsHeading: 'Social Media Content Prompts',
       buyLabel: 'Buy',
@@ -154,7 +174,7 @@ export const serviceLines = {
             'WhatsApp & chat automation',
             'Data sync to spreadsheets or databases',
             'Automated reports & alerts',
-            'Automation setup & API integration',
+            'Automation set up for your needs',
           ],
         },
       ],

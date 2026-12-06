@@ -51,7 +51,7 @@ function buildIndex(t, lang) {
   const [web, saas, ai] = sl.lines;
 
   const packages = [
-    { title: ib.title, desc: ib.desc, extra: ib.deliverables, price: `Rp 1.500.000 ${ib.unit}` },
+    { title: ib.title, desc: ib.desc, extra: ib.deliverables, price: `Rp 500.000 ${ib.unit}` },
     ...sp.packages.map((p) => ({
       title: p.title,
       desc: p.description,

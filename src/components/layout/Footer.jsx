@@ -68,7 +68,7 @@ export default function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-zinc-400">
           <div className="flex items-center gap-6">
             <img src={whiteLogo} alt="Sumara Labs" className="h-6 sm:h-10 w-auto object-contain opacity-90" />
-            <p>© {year} Sumara Labs Limited. {italicize(t.footer.rights, lang)}</p>
+            <p>© {year} Sumara Labs. {italicize(t.footer.rights, lang)}</p>
           </div>
 
           {/* Social Links */}

@@ -41,10 +41,9 @@ export const foundersText = {
 };
 
 // Social accounts, shown in the footer and on the contact page.
-// CHECK: confirm every address, especially Threads.
 export const socials = [
-  { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/company/sumara-labs' },
-  { id: 'instagram', label: 'Instagram', href: 'https://instagram.com/sumaralabs' },
-  { id: 'tiktok', label: 'TikTok', href: 'https://tiktok.com/@sumara.labs' },
-  { id: 'threads', label: 'Threads', href: 'https://threads.net/@sumaralabs' },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/sumaralabs/' },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sumara-labs-115230405/' },
+  { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@sumara.labs' },
+  { id: 'threads', label: 'Threads', href: 'https://www.threads.com/@sumaralabs' },
 ];

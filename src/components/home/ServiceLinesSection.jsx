@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { serviceLines, serviceLinePath } from '../../data/serviceLines';
 import { useLanguage } from '../../context/LanguageContext';
 
+// The three service lines as a plain list: one row each, separated by hairlines
 export default function ServiceLinesSection() {
   const { lang } = useLanguage();
   const sl = serviceLines[lang];
@@ -20,34 +21,40 @@ export default function ServiceLinesSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-          {sl.lines.map(({ id, color, title, desc, tags, linkText }) => (
-            <Link
-              key={id}
-              to={serviceLinePath(id)}
-              style={{ '--accent': color }}
-              className="group relative flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--accent)] hover:shadow-[0_28px_55px_-30px_var(--accent)]"
-            >
-              <h3 className="relative text-xl sm:text-2xl font-semibold tracking-tight text-[var(--accent)] leading-snug">
-                {title}
-              </h3>
-              <p className="relative mt-3 text-sm text-[#55555c] leading-relaxed">{desc}</p>
-              <ul className="relative mt-5 flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <li key={tag} className="rounded-md bg-zinc-100 px-3 py-1 text-xs text-zinc-700">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-              <div className="relative mt-auto pt-7">
-                <span className="flex items-center justify-between rounded-lg bg-zinc-100 px-4 py-3 text-sm font-semibold text-[#0f0f11] transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-white">
-                  {linkText}
-                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ul className="border-b border-zinc-200">
+          {sl.lines.map(({ id, title, headline, priceLabel, price, priceUnit, linkText }, i) => (
+            <li key={id} className="border-t border-zinc-200">
+              <Link
+                to={serviceLinePath(id)}
+                aria-label={`${title}: ${linkText}`}
+                className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-5 py-7 sm:py-9 md:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1fr)_200px_auto] md:items-center md:gap-x-8"
+              >
+                <span className="pt-1.5 text-sm tabular-nums text-zinc-400 md:pt-0">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-              </div>
-            </Link>
+
+                <div className="min-w-0 md:contents">
+                  <h3 className="text-2xl sm:text-3xl lg:text-[40px] font-medium tracking-tight leading-tight text-[#0f0f11] transition-colors duration-300 group-hover:text-[#1649FF]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-base text-[#55555c] leading-relaxed md:mt-0">{headline}</p>
+                  <p className="mt-3 text-sm text-zinc-500 md:mt-0">
+                    {priceLabel}{' '}
+                    <span className="font-medium text-[#0f0f11]">
+                      {price}
+                      {priceUnit}
+                    </span>
+                  </p>
+                </div>
+
+                <ArrowUpRight
+                  className="mt-1 h-6 w-6 text-zinc-400 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#1649FF] md:mt-0"
+                  strokeWidth={1.5}
+                />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

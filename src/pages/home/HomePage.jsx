@@ -7,8 +7,6 @@ import ProcessSection from '../../components/home/ProcessSection';
 import FoundersSection from '../../components/home/FoundersSection';
 import LocationSection from '../../components/home/LocationSection';
 
-// SocialProofBar (testimonials and client logos) is hidden until we have our own
-// material. Import and place it again then.
 
 export default function HomePage() {
   return (
