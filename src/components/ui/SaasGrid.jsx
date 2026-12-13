@@ -7,7 +7,7 @@ import { useLanguage } from '../../context/LanguageContext';
 // One tile per ready made business app
 export default function SaasGrid() {
   const { lang } = useLanguage();
-  const { status, readyStatus, priceUnit, moreLabel, moreNote } = serviceLines[lang].saas;
+  const { status, readyStatus, priceUnit, moreNote } = serviceLines[lang].saas;
 
   const items = saasApps.map(({ name, ready, price, ...app }) => ({
     ...app,
@@ -21,7 +21,7 @@ export default function SaasGrid() {
   }));
 
   // Closing placeholder tile, not clickable
-  items.push({ key: 'more', icon: Lock, ink: '#71717A', accent: '#E4E4E7', label: moreLabel, note: moreNote, placeholder: true });
+  items.push({ key: 'more', icon: Lock, ink: '#71717A', accent: '#E4E4E7', note: moreNote, placeholder: true });
 
   return <AppGrid items={items} />;
 }
