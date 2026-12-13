@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Plus, ShieldCheck } from 'lucide-react';
+import { Check, Lock, ShieldCheck } from 'lucide-react';
 import ArrowLink from '../ui/ArrowLink';
 import SaasGrid from '../ui/SaasGrid';
 import italicize from '../ui/italicize';
@@ -103,7 +103,7 @@ export function OfferingsPanel({ content, priceNote }) {
         ))}
         <div className="flex min-h-[140px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 p-5 text-center">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-100 text-zinc-500">
-            <Plus className="h-5 w-5" />
+            <Lock className="h-5 w-5" />
           </span>
           <p className="mt-3 text-base font-semibold tracking-tight text-[#0f0f11]">{italicize(content.moreLabel, lang)}</p>
           <p className="mt-1 text-xs text-zinc-500">{content.moreNote}</p>

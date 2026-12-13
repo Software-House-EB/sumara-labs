@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import AppGrid from './AppGrid';
 import { saasApps, serviceLines } from '../../data/serviceLines';
 import { useLanguage } from '../../context/LanguageContext';
@@ -21,7 +21,7 @@ export default function SaasGrid() {
   }));
 
   // Closing placeholder tile, not clickable
-  items.push({ key: 'more', icon: Plus, ink: '#71717A', accent: '#E4E4E7', label: moreLabel, note: moreNote, placeholder: true });
+  items.push({ key: 'more', icon: Lock, ink: '#71717A', accent: '#E4E4E7', label: moreLabel, note: moreNote, placeholder: true });
 
   return <AppGrid items={items} />;
 }
