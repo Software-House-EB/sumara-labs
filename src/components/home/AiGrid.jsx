@@ -11,7 +11,7 @@ const contactPath = (name) => `/contact?package=${encodeURIComponent(name)}`;
 export default function AiGrid() {
   const { lang } = useLanguage();
   const text = showcaseText[lang];
-  const { moreLabel, moreNote, priceUnit } = serviceLines[lang].ai;
+  const { moreNote, priceUnit } = serviceLines[lang].ai;
   const { label: promptLabel, ...prompt } = promptCategory;
 
   const items = [
@@ -34,7 +34,7 @@ export default function AiGrid() {
       to: contactPath(label[lang]),
     })),
     // Closing placeholder tile, not clickable
-    { key: 'more', icon: Lock, ink: '#71717A', accent: '#E4E4E7', label: moreLabel, note: moreNote, placeholder: true },
+    { key: 'more', icon: Lock, ink: '#71717A', accent: '#E4E4E7', note: moreNote, placeholder: true },
   ];
 
   return <AppGrid items={items} />;

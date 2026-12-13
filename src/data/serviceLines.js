@@ -67,7 +67,6 @@ export const serviceLines = {
       heading: 'Aplikasi Bisnis Siap Pakai',
       subtitle: 'Pilih aplikasi yang Anda butuhkan.',
       status: 'Segera',
-      moreLabel: 'Lainnya',
       moreNote: 'Segera hadir',
       priceUnit: '/bln',
       readyStatus: 'Siap pakai',
@@ -79,7 +78,6 @@ export const serviceLines = {
       promptsHeading: 'Prompt Konten Sosial Media',
       buyLabel: 'Beli',
       priceUnit: '/ prompt',
-      moreLabel: 'Lainnya',
       moreNote: 'Segera hadir',
       items: [
         {
@@ -148,7 +146,6 @@ export const serviceLines = {
       heading: 'Ready to Use Business Apps',
       subtitle: 'Pick the app you need.',
       status: 'Soon',
-      moreLabel: 'More',
       moreNote: 'Coming soon',
       priceUnit: '/mo',
       readyStatus: 'Ready',
@@ -160,7 +157,6 @@ export const serviceLines = {
       promptsHeading: 'Social Media Content Prompts',
       buyLabel: 'Buy',
       priceUnit: '/ prompt',
-      moreLabel: 'More',
       moreNote: 'Coming soon',
       items: [
         {
