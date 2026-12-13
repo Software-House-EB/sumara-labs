@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import AppGrid from '../ui/AppGrid';
 import italicize from '../ui/italicize';
 import { aiServices, promptCategory, readyPrompts, showcaseText } from '../../data/showcase';
@@ -34,7 +34,7 @@ export default function AiGrid() {
       to: contactPath(label[lang]),
     })),
     // Closing placeholder tile, not clickable
-    { key: 'more', icon: Plus, ink: '#71717A', accent: '#E4E4E7', label: moreLabel, note: moreNote, placeholder: true },
+    { key: 'more', icon: Lock, ink: '#71717A', accent: '#E4E4E7', label: moreLabel, note: moreNote, placeholder: true },
   ];
 
   return <AppGrid items={items} />;
