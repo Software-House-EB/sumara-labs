@@ -9,7 +9,7 @@ export default function SaasGrid() {
   const { lang } = useLanguage();
   const { status, readyStatus, priceUnit, moreNote } = serviceLines[lang].saas;
 
-  const items = saasApps.map(({ name, ready, price, ...app }) => ({
+  const items = saasApps.map(({ name, ready, price, demo, ...app }) => ({
     ...app,
     key: name.en,
     label: name[lang],
@@ -17,7 +17,7 @@ export default function SaasGrid() {
     priceUnit,
     note: ready ? readyStatus : status,
     noteClass: ready ? 'text-emerald-600' : 'text-zinc-400',
-    to: `/contact?package=${encodeURIComponent(name[lang])}`,
+    to: demo || `/contact?package=${encodeURIComponent(name[lang])}`,
   }));
 
   // Closing placeholder tile, not clickable

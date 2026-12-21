@@ -10,8 +10,9 @@ export const serviceLinePath = (id) => (id === 'web' ? '/service' : `/service?ca
 
 // `price` is the monthly price in Rupiah.
 // Remove `price` to hide it for an app.
+// `demo` is the route of the app's interactive demo; the tile opens it instead of the contact form.
 export const saasApps = [
-  { icon: ShoppingBag, ink: '#714B67', accent: '#FBBF24', name: { id: 'Web Pemesanan', en: 'Ordering' }, price: '149.000', ready: true },
+  { icon: ShoppingBag, ink: '#714B67', accent: '#FBBF24', name: { id: 'Web Pemesanan', en: 'Ordering' }, price: '149.000', ready: true, demo: '/demo/ordering' },
   { icon: Megaphone, ink: '#C2410C', accent: '#FDBA74', name: { id: 'Web Iklan', en: 'Ads & Promo' }, price: '99.000', ready: true },
   { icon: Receipt, ink: '#0369A1', accent: '#38BDF8', name: { id: 'Kasir & Invoice', en: 'Point of Sale' }, price: '99.000', ready: true },
   { icon: MailOpen, ink: '#BE185D', accent: '#F9A8D4', name: { id: 'Undangan Digital', en: 'Invitations' }, price: '99.000', ready: true },

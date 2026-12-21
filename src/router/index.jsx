@@ -8,6 +8,7 @@ const ServicePage = lazy(() => import('../pages/services/ServicePage'));
 const PortfolioPage = lazy(() => import('../pages/portfolio/PortfolioPage'));
 const ContactPage = lazy(() => import('../pages/contact/ContactPage'));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
+const OrderingDemo = lazy(() => import('../pages/demo/OrderingDemo'));
 
 const PageLoader = () => (
   <div className="flex min-h-screen items-center justify-center bg-white">
@@ -25,6 +26,12 @@ const withSuspense = (Component) => (
 );
 
 export const router = createBrowserRouter([
+  // App demos run full screen, outside the site layout
+  {
+    path: '/demo/ordering',
+    element: withSuspense(OrderingDemo),
+    errorElement: <ErrorPage />,
+  },
   {
     path: '/',
     element: <MainLayout />,
