@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useContext, useEffect, useRef } from 'react';
+import { UNSAFE_LocationContext } from 'react-router-dom';
+import { motion, useIsPresent } from 'framer-motion';
 import logoWhite from '../../assets/images/white-logo.png';
 
 // Premium agency cubic-bezier curve (Locomotive / Awwwards style)
@@ -149,8 +150,19 @@ export default function PageTransition({ children }) {
         transition={{ duration: 0.4, ease: transitionEase }}
         className="w-full"
       >
-        {children}
+        <FreezeLocationOnExit>{children}</FreezeLocationOnExit>
       </motion.div>
     </div>
   );
+}
+
+// While a page plays its exit animation the router already points at the next URL.
+// Keep giving the leaving page its own location, so it doesn't re-render for the new
+// URL (e.g. /service?category=saas flashing to the Web tab on the way out).
+function FreezeLocationOnExit({ children }) {
+  const isPresent = useIsPresent();
+  const location = useContext(UNSAFE_LocationContext);
+  const last = useRef(location);
+  if (isPresent) last.current = location;
+  return <UNSAFE_LocationContext.Provider value={last.current}>{children}</UNSAFE_LocationContext.Provider>;
 }
